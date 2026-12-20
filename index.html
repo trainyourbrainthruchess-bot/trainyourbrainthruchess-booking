@@ -1519,6 +1519,150 @@ header.site .nav-links{flex:1 1 auto;justify-content:center;}
 .tyb-hub-cta h5{margin:0 0 4px;font-size:15px;line-height:1.3;color:var(--ink);}
 .tyb-hub-cta p{margin:0 0 10px;}
 </style>
+<style id="tyb-winter-css">
+/* ============================================================
+   ADDED (Winter Break 2026): Online Classes seasonal card + details,
+   winter booking flow, Winter Break tournaments, Learning & Development panel.
+   Uses the existing palette only (--ink, --cream, --gold, --terracotta).
+   ============================================================ */
+.tyb-wb-card{position:relative;box-shadow:0 0 0 2px var(--gold),var(--shadow);}
+.tyb-wb-ribbon{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;margin:0 0 10px;padding:6px 12px 6px 8px;border-radius:100px;background:var(--ink);color:var(--cream);font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;line-height:1.25;}
+.tyb-wb-ribbon svg{flex:none;}
+.tyb-wb-photo-art{position:absolute;right:0;top:0;width:44%;max-width:150px;height:auto;pointer-events:none;z-index:1;}
+.tyb-wb-card .program-age{z-index:2;}
+/* details window */
+.tyb-wb-sheet .tyb-sheet-head{position:relative;overflow:hidden;background:var(--ink);border-bottom:none;}
+.tyb-wb-sheet .tyb-sheet-head h3{color:var(--cream);}
+.tyb-wb-sheet .tyb-sheet-head .k{color:var(--gold-soft);}
+.tyb-wb-sheet .tyb-sheet-head .tyb-wb-sub{font-size:13px;color:rgba(246,234,220,.8);margin-top:4px;}
+.tyb-wb-sheet .tyb-sheet-head{flex:none;padding-bottom:28px;}
+.tyb-wb-headart{position:absolute;left:0;bottom:0;width:100%;height:14px;pointer-events:none;}
+.tyb-wb-acts{position:relative;z-index:1;display:flex;gap:8px;flex:none;}
+.tyb-wb-icon{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border:1.5px solid rgba(246,234,220,.35);background:rgba(246,234,220,.08);color:var(--cream);border-radius:12px;cursor:pointer;}
+.tyb-wb-icon:hover,.tyb-wb-icon:focus-visible{background:rgba(246,234,220,.18);outline:2px solid var(--gold);outline-offset:1px;}
+.tyb-wb-share{position:absolute;right:16px;top:70px;z-index:5;min-width:230px;background:var(--white);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:6px;display:none;}
+.tyb-wb-share.open{display:block;}
+.tyb-wb-share a,.tyb-wb-share button{display:flex;align-items:center;gap:10px;width:100%;padding:11px 12px;border:none;background:none;border-radius:10px;font-size:14px;font-weight:600;color:var(--ink);text-decoration:none;text-align:left;cursor:pointer;}
+.tyb-wb-share a:hover,.tyb-wb-share button:hover{background:var(--cream-soft);}
+.tyb-wb-share .tyb-wb-dot{width:10px;height:10px;border-radius:3px;flex:none;}
+.tyb-wb-share input{width:100%;margin:4px 0 2px;padding:8px 10px;border:1.5px solid var(--line);border-radius:8px;font-family:var(--mono);font-size:12px;display:none;}
+.tyb-wb-toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);z-index:400;background:var(--ink);color:var(--cream);padding:12px 20px;border-radius:100px;font-weight:700;font-size:14px;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;}
+.tyb-wb-toast.show{opacity:1;transform:translate(-50%,0);}
+.tyb-wb-cols{display:grid;grid-template-columns:1fr 1fr;gap:4px 22px;}
+.tyb-wb-price{width:100%;border-collapse:collapse;font-size:14px;margin:4px 0 8px;background:var(--white);border-radius:12px;overflow:hidden;border:1px solid var(--line);}
+.tyb-wb-price th,.tyb-wb-price td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);}
+.tyb-wb-price th{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);background:var(--cream-soft);font-weight:600;}
+.tyb-wb-price tr:last-child td{border-bottom:none;}
+.tyb-wb-price td b{font-family:var(--mono);color:var(--ink);}
+.tyb-wb-price .cur{background:#fff8e6;}
+.tyb-wb-price small{color:#6b5f52;font-size:12px;}
+.tyb-wb-chips span.on{border-color:var(--ink);background:var(--ink);color:var(--cream);}
+@media(max-width:560px){.tyb-wb-cols{grid-template-columns:1fr;}.tyb-wb-share{right:10px;left:10px;top:64px;}}
+/* booking flow */
+.tyb-wb-tz{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--ink);color:var(--cream);border-radius:10px;padding:9px 12px;margin-bottom:14px;font-family:var(--mono);font-size:12px;letter-spacing:.02em;}
+.tyb-wb-tz b{color:var(--gold-soft);font-weight:600;}
+.tyb-wb-opts{display:grid;gap:10px;}
+.tyb-wb-opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--white);border-radius:12px;padding:14px 16px;cursor:pointer;font:inherit;color:var(--ink);}
+.tyb-wb-opt:hover{border-color:var(--ink-2);}
+.tyb-wb-opt.active{border-color:var(--terracotta);box-shadow:0 0 0 2px rgba(220,93,14,.18);}
+.tyb-wb-opt[disabled]{cursor:not-allowed;opacity:.6;}
+.tyb-wb-opt .f{font-size:22px;line-height:1;}
+.tyb-wb-opt .t{flex:1;min-width:0;}
+.tyb-wb-opt .t b{display:block;font-size:15px;}
+.tyb-wb-opt .t small{display:block;font-size:12.5px;color:#6b5f52;margin-top:2px;line-height:1.45;}
+.tyb-wb-opt .p{font-family:var(--mono);font-weight:700;font-size:15px;color:var(--ink);white-space:nowrap;}
+.tyb-wb-seg{display:flex;flex-wrap:wrap;gap:8px;}
+.tyb-wb-seg button{padding:9px 14px;border-radius:100px;border:1.5px solid var(--line);background:var(--white);font-size:13px;font-weight:600;color:var(--ink-2);cursor:pointer;}
+.tyb-wb-seg button.active{background:var(--ink);border-color:var(--ink);color:var(--cream);}
+.tyb-wb-field{margin-bottom:14px;}
+.tyb-wb-field>label{display:block;font-size:12.5px;font-weight:600;color:var(--ink-2);margin-bottom:8px;font-family:var(--mono);text-transform:uppercase;letter-spacing:.03em;}
+.tyb-wb-plan{background:var(--cream-soft);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:14px;font-size:13.5px;line-height:1.55;color:#3d342c;}
+.tyb-wb-plan h5{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--terracotta);margin:0 0 8px;}
+.tyb-wb-plan ol{margin:8px 0 0;padding-left:20px;}
+.tyb-wb-plan li{margin:2px 0;}
+.tyb-wb-plan .ok{color:#1f5c34;font-weight:600;}
+.tyb-wb-plan .no{color:#8a3d0c;font-weight:600;}
+.tyb-wb-plan label{display:flex;gap:8px;align-items:flex-start;margin:6px 0;cursor:pointer;}
+.tyb-wb-plan input{accent-color:var(--terracotta);margin-top:3px;}
+.tyb-wb-total{display:flex;justify-content:space-between;align-items:baseline;gap:10px;background:var(--ink);color:var(--cream);border-radius:12px;padding:14px 18px;margin:4px 0 14px;}
+.tyb-wb-total span{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-soft);}
+.tyb-wb-total b{font-family:var(--serif);font-size:26px;}
+.tyb-wb-flow #tybLocBar{display:none !important;}
+.tyb-wb-slot .slot-time{font-family:var(--mono);}
+/* tournaments */
+.tyb-wb-band{display:block;width:100%;max-width:860px;height:auto;margin:0 0 16px;}
+.tyb-wb-tcard{border-top:3px solid var(--gold);}
+.tyb-wb-tcard h4{display:flex;align-items:center;gap:8px;}
+.tyb-wb-tcard h4 svg{flex:none;}
+.tyb-wb-aud{font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;opacity:.7;margin-left:4px;}
+/* Learning & Development panel */
+.tyb-ld-row{max-width:760px;margin:46px auto 0;}
+.fq-pillars-grid.tyb-two{grid-template-columns:repeat(2,1fr);max-width:820px;margin-left:auto;margin-right:auto;}
+@media(max-width:820px){.fq-pillars-grid.tyb-two{grid-template-columns:1fr;}}
+.tyb-ld{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:22px 22px 20px;box-shadow:var(--shadow);}
+.tyb-ld-tabs{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;margin-bottom:12px;}
+.tyb-ld-tabs a{color:#8a7c6c;text-decoration:none;}
+.tyb-ld-tabs a:hover{color:var(--ink);}
+.tyb-ld-tabs span.on{color:var(--terracotta);}
+.tyb-ld-tabs i{font-style:normal;color:#c9bcae;}
+.tyb-ld h3{font-size:21px;margin:0 0 14px;}
+.tyb-ld-goals{display:flex;flex-wrap:wrap;gap:8px;}
+.tyb-ld-goals button{padding:8px 14px;border:1.5px solid var(--line);background:var(--cream-soft);border-radius:100px;font-size:13px;font-weight:600;color:var(--ink);cursor:pointer;transition:transform .15s,border-color .15s,background .15s;}
+.tyb-ld-goals button:hover{transform:translateY(-1px);border-color:var(--ink-2);}
+.tyb-ld-goals button.on{background:var(--terracotta);border-color:var(--terracotta);color:#fff;}
+.tyb-ld-goals button.tyb-ld-mh{border-style:dashed;border-color:var(--gold);}
+.tyb-ld-goals button.tyb-ld-mh.on{border-style:solid;border-color:var(--terracotta);}
+.tyb-ld-match{display:none;}
+.tyb-ld-match.show{display:block;margin-top:14px;animation:tybLdIn .25s ease;}
+@keyframes tybLdIn{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:none;}}
+.tyb-ld-res{border-left:3px solid var(--gold);background:var(--cream-soft);border-radius:0 12px 12px 0;padding:12px 14px;}
+.tyb-ld-res>b{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--terracotta);margin-bottom:6px;}
+.tyb-ld-res p{font-size:13.5px;line-height:1.5;color:#3d342c;margin:0 0 10px;}
+.tyb-ld-res small{display:block;font-size:11.5px;color:#6b5f52;margin-top:10px;line-height:1.45;}
+.tyb-ld-link{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:8px 0;border:none;border-bottom:1px dotted var(--line);background:none;font-size:14px;font-weight:600;color:var(--ink);text-align:left;cursor:pointer;}
+.tyb-ld-link:last-child{border-bottom:none;}
+.tyb-ld-link span{color:var(--terracotta);transition:transform .15s;}
+.tyb-ld-link:hover span{transform:translateX(3px);}
+.tyb-ld-cta{margin-top:16px;background:var(--ink);color:var(--cream);border-radius:14px;padding:18px;position:relative;overflow:hidden;}
+.tyb-ld-cta h4{color:var(--cream);font-size:18px;margin:0 0 6px;}
+.tyb-ld-cta p{font-size:13.5px;color:rgba(246,234,220,.82);line-height:1.55;margin:0 0 14px;max-width:85%;}
+.tyb-ld-cta .btn{position:relative;z-index:1;}
+.tyb-ld-cta svg{position:absolute;right:-6px;bottom:-6px;width:96px;height:auto;opacity:.85;pointer-events:none;}
+.program-card.tyb-ld-flash{animation:tybLdFlash 1.6s ease;}
+@keyframes tybLdFlash{0%,100%{box-shadow:var(--shadow);}30%{box-shadow:0 0 0 4px var(--terracotta),var(--shadow);}}
+@media(prefers-reduced-motion:reduce){.program-card.tyb-ld-flash,.tyb-ld-match.show{animation:none;}.tyb-wb-toast{transition:none;}}
+
+/* Find Your Thinking Pattern: cburnett pieces, combinations, panel */
+.personality-badge-glyph .tyb-cb{display:block;width:46px;height:46px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.22));}
+.personality-badge-md .personality-badge-glyph .tyb-cb{width:56px;height:56px;}
+.personality-badge-lg .personality-badge-glyph .tyb-cb{width:70px;height:70px;}
+.tyb-cb-pair{display:flex;align-items:center;justify-content:center;}
+.tyb-cb-pair .tyb-cb{width:32px !important;height:32px !important;}
+.tyb-cb-pair .tyb-cb+.tyb-cb{margin-left:-6px;}
+.personality-badge-md .tyb-cb-pair .tyb-cb{width:40px !important;height:40px !important;}
+.personality-badge-lg .tyb-cb-pair .tyb-cb{width:50px !important;height:50px !important;}
+.personality-badge-queen_knight{--ring-a:#B5566E;--ring-b:#C9A227;--fill-a:#F6E3E8;--fill-b:#E8CE7E;}
+.personality-badge-queen_pawn{--ring-a:#B5566E;--ring-b:#DC5D0E;--fill-a:#FBF4E9;--fill-b:#E6B4C2;}
+.personality-badge-bishop_rook{--ring-a:#0B2B22;--ring-b:#5C534A;--fill-a:#EDE6DA;--fill-b:#7FA08E;}
+.personality-badge-knight_bishop{--ring-a:#C9A227;--ring-b:#0B2B22;--fill-a:#F3E0B0;--fill-b:#7FA08E;}
+.tyb-pt-label{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--terracotta);font-weight:600;margin:22px 0 12px;}
+.personality-pieces-grid.tyb-pt-combos{grid-template-columns:repeat(4,1fr);}
+.tyb-cb-credit{font-size:11px;color:#8a7c6c;margin:16px 0 0;}
+@media(max-width:560px){.personality-pieces-grid.tyb-pt-combos{grid-template-columns:repeat(2,1fr);}}
+#find-system .tyb-ld-row+.tyb-ld-row{margin-top:22px;}
+.tyb-tp-sub{font-size:14.5px;color:#4a4038;line-height:1.55;margin:-4px 0 16px;}
+.tyb-tp-pieces{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 18px;}
+.tyb-tp-pieces .personality-badge{border:none;background:none;padding:0;cursor:pointer;transition:transform .2s ease;}
+.tyb-tp-pieces .personality-badge:hover,.tyb-tp-pieces .personality-badge:focus-visible{transform:translateY(-4px) rotate(-3deg);outline:none;}
+@media(max-width:560px){.tyb-tp-pieces{gap:10px;}.tyb-tp-pieces .personality-badge{width:62px;height:62px;}.tyb-tp-pieces .tyb-cb{width:38px;height:38px;}}
+/* tournaments: share / copy */
+.tyb-wb-tcard{position:relative;}
+.tyb-wb-tacts{display:flex;gap:6px;margin-left:auto;}
+.tyb-wb-ticon{width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;border:1.5px solid var(--line);background:var(--white);border-radius:10px;color:var(--ink);cursor:pointer;}
+.tyb-wb-ticon:hover,.tyb-wb-ticon:focus-visible{border-color:var(--gold);outline:none;}
+.tyb-wb-ticon svg{width:17px;height:17px;}
+.tyb-wb-tcard .tyb-wb-share{top:62px;right:18px;}
+</style>
 </head>
 <body>
 
@@ -7652,6 +7796,861 @@ fypInitAdminBar();
   document.addEventListener("click",kick,{once:true});
   document.addEventListener("visibilitychange",function(){ if(!document.hidden) tryPlay(); });
   tryPlay(); live();
+})();
+</script>
+<script id="tyb-winter-js">
+/* ============================================================
+   ADDED (Winter Break 2026) — loaded last, wraps the site's own functions:
+   1. Online Classes: seasonal card, full details window, Copy Link / Share
+   2. Direct links:  #programs/online-classes   (details)   ?program=online-classes
+                     #book/online-classes       (booking)   ?book=online-classes
+                     #assessment                (Learning & Development assessment)
+   3. Winter booking flow: location → date → time → details → package → summary → existing payment
+   4. Winter Break Online Chess Tournaments (Fri/Sat/Sun, Kids + Adults, Lichess)
+   5. Find Your Programme | Learning & Development panel
+   ============================================================ */
+(function () {
+  "use strict";
+
+  /* =====================  EDIT ME: configuration  ===================== */
+  var WINTER = {
+    start: "2026-12-21",          // first bookable day (Monday 21 December 2026)
+    end: "2027-01-31",            // last bookable day of the winter calendar — change if the break ends earlier/later
+    firstHour: 12, lastHour: 19,  // 12:00–19:00 local time → 7 one-hour slots
+    // Seats already taken, keyed by the session's UTC start ("YYYY-MM-DDTHH:MMZ"), e.g. { "2026-12-21T11:00Z": 3 }.
+    // Germany and Egypt share a group when the UTC start is the same, so nothing is double-booked.
+    booked: {}
+  };
+  // Package prices per region — fixed, never converted. Germany in EUR, Egypt in EGP.
+  // null = no approved price for that region yet → "price on request" (not bookable online there).
+  var PACKAGES = [
+    { id: "single",   name: "Single Session",   sessions: 1, desc: "1 × 60-minute session",  EUR: 20, EGP: 600 },
+    { id: "monthly",  name: "Monthly Package",  sessions: 4, desc: "4 × 60-minute sessions", EUR: 70, EGP: 2400 }
+  ];
+  var TOURN = {
+    id: "chess-tournament",
+    start: "2026-12-25",          // first tournament day (Friday 25 December 2026)
+    weekdays: [5, 6, 0],          // Fridays, Saturdays, Sundays only
+    cairoHour: 18,                // 18:00 Cairo time (= 17:00 Berlin time in winter); local times are calculated
+    // Lichess link per competition, set by the administrator. Key: "YYYY-MM-DD|kids" or "YYYY-MM-DD|adults".
+    // Leave empty until the real Lichess tournament exists — the site never makes one up.
+    lichess: {},
+    // Registrations already received per competition (same keys). Places left = maxParticipants − this number.
+    registered: {}
+  };
+  // Learning & Development: paste the URL of the cognitive skills assessment here when it is live
+  // (e.g. "assessment.html" or a full https:// link). Empty = the button explains it is coming soon.
+  var ASSESSMENT_URL = window.TYB_ASSESSMENT_URL || "";
+  /* =================================================================== */
+
+  var SLUG = "online-classes";
+  var TZ = { DE: { id: "Europe/Berlin", city: "Berlin" }, EG: { id: "Africa/Cairo", city: "Cairo" } };
+  var REG = { DE: { name: "Germany", flag: "🇩🇪", cur: "EUR" }, EG: { name: "Egypt", flag: "🇪🇬", cur: "EGP" }, WW: { name: "Worldwide (other locations)", flag: "🌍", cur: "USD" } };
+  var CATS = ["Kids (7–13 years)", "Teens (14–19 years)", "Adults (20+ years)"];
+  var LEVELS = ["Beginner", "Intermediate", "Advanced"];
+  var FORMATS = ["Small-group coaching", "Private coaching inquiry"];
+
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function UX() { return window.TYB_UX || {}; }
+  function region() { return UX().getRegion ? UX().getRegion() : null; }
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function lockOn(on) { document.documentElement.classList.toggle("tyb-lock", !!on); }
+
+  /* ---------- time-zone helpers (Intl, no library) ---------- */
+  var fmtCache = {};
+  function partsIn(ms, tz) {
+    var f = fmtCache[tz] || (fmtCache[tz] = new Intl.DateTimeFormat("en-US", { timeZone: tz, hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit" }));
+    var o = {}; f.formatToParts(new Date(ms)).forEach(function (p) { o[p.type] = p.value; });
+    return { y: +o.year, m: +o.month, d: +o.day, h: +o.hour % 24, mi: +o.minute, s: +o.second };
+  }
+  function offsetMin(ms, tz) { var p = partsIn(ms, tz); return (Date.UTC(p.y, p.m - 1, p.d, p.h, p.mi, p.s) - Math.floor(ms / 1000) * 1000) / 60000; }
+  function zonedToUtc(ds, hour, tz) {          // wall-clock time in tz → UTC milliseconds
+    var a = ds.split("-").map(Number), guess = Date.UTC(a[0], a[1] - 1, a[2], hour, 0, 0);
+    var off = offsetMin(guess, tz), u = guess - off * 60000, off2 = offsetMin(u, tz);
+    return off2 === off ? u : guess - off2 * 60000;
+  }
+  function todayIn(tz) { var p = partsIn(Date.now(), tz); return p.y + "-" + pad(p.m) + "-" + pad(p.d); }
+  function hm(ms, tz) { var p = partsIn(ms, tz); return pad(p.h) + ":" + pad(p.mi); }
+  function ampm(h) { var hh = h % 12 || 12; return hh + ":00 " + (h < 12 || h === 24 ? "AM" : "PM"); }
+  function utcLabel(ms, tz) { var o = offsetMin(ms, tz) / 60; return "UTC" + (o >= 0 ? "+" : "−") + Math.abs(o); }
+  function tzLine(r, ms) { var t = TZ[r]; return t.city + " time (" + t.id + ", " + utcLabel(ms || Date.now(), t.id) + ")"; }
+  function utcKey(ms) { return new Date(ms).toISOString().slice(0, 16) + "Z"; }
+  function addDays(ds, n) { var a = ds.split("-").map(Number), d = new Date(Date.UTC(a[0], a[1] - 1, a[2] + n)); return d.getUTCFullYear() + "-" + pad(d.getUTCMonth() + 1) + "-" + pad(d.getUTCDate()); }
+  function niceDate(ds, opt) { return new Date(ds + "T12:00:00Z").toLocaleDateString("en-GB", Object.assign({ timeZone: "UTC", weekday: "long", day: "numeric", month: "long", year: "numeric" }, opt || {})); }
+  function winterOn() { return todayIn("Europe/Berlin") <= WINTER.end; }
+
+  /* ---------- capacity (shared by Germany and Egypt through the UTC start) ---------- */
+  var visitBooked = {};
+  function seatsLeft(ms) { var k = utcKey(ms); return Math.max(0, MAX_GROUP_SIZE - (WINTER.booked[k] || 0) - (visitBooked[k] || 0)); }
+  function slotsFor(ds, r) {
+    var tz = TZ[r].id, out = [];
+    if (ds < WINTER.start || ds > WINTER.end) return out;
+    for (var h = WINTER.firstHour; h < WINTER.lastHour; h++) {
+      var u = zonedToUtc(ds, h, tz), left = seatsLeft(u);
+      out.push({ h: h, utc: u, end: u + 3600000, label: pad(h) + ":00–" + pad(h + 1) + ":00", left: left, past: u <= Date.now(), full: left === 0 });
+    }
+    return out;
+  }
+  function dayStatus(ds, r) {
+    var s = slotsFor(ds, r).filter(function (x) { return !x.past; });
+    if (!s.length) return "none";
+    var left = s.reduce(function (a, x) { return a + x.left; }, 0);
+    return left === 0 ? "full" : s.some(function (x) { return x.left > 0 && x.left <= 2; }) || left <= 8 ? "limited" : "available";
+  }
+  function priceOf(pkg, cur) { return cur === "EUR" ? pkg.EUR : cur === "EGP" ? pkg.EGP : null; }
+  function money(v, cur) { return v == null ? "Price on request" : (cur === "EGP" ? v.toLocaleString("en-US") + " EGP" : (cur === "EUR" ? "€" : "$") + v); }
+
+  /* ---------- SVG accents (Klee-style geometry + geometric snowflakes, site palette) ---------- */
+  function flake(cx, cy, r, col, w) {
+    var s = "";
+    for (var i = 0; i < 6; i++) {
+      var a = Math.PI / 3 * i, x = cx + r * Math.cos(a), y = cy + r * Math.sin(a), bx = cx + r * .55 * Math.cos(a), by = cy + r * .55 * Math.sin(a);
+      s += '<line x1="' + cx + '" y1="' + cy + '" x2="' + x.toFixed(1) + '" y2="' + y.toFixed(1) + '"/>';
+      [-1, 1].forEach(function (k) { var b = a + k * .6; s += '<line x1="' + bx.toFixed(1) + '" y1="' + by.toFixed(1) + '" x2="' + (bx + r * .3 * Math.cos(b)).toFixed(1) + '" y2="' + (by + r * .3 * Math.sin(b)).toFixed(1) + '"/>'; });
+    }
+    return '<g stroke="' + col + '" stroke-width="' + (w || 1.6) + '" stroke-linecap="round">' + s + "</g>";
+  }
+  function artTile(w, h, seed, flakes) {      // small Klee grid
+    var cols = ["#0B2B22", "#123B2E", "#C9A227", "#DC5D0E", "#F6EADC", "#E8CE7E", "#f3b58c"], n = 4, cw = w / n, rows = Math.round(h / cw), s = "", k = seed || 1;
+    for (var y = 0; y < rows; y++) for (var x = 0; x < n; x++) {
+      if ((x + y) % 2 === 0 && x < 1 + y) continue;      // diagonal fade-out toward the content
+      k = (k * 9301 + 49297) % 233280; var c = cols[k % cols.length];
+      s += '<rect x="' + (x * cw).toFixed(1) + '" y="' + (y * cw).toFixed(1) + '" width="' + cw.toFixed(1) + '" height="' + cw.toFixed(1) + '" fill="' + c + '" opacity="' + (0.55 + (k % 40) / 100).toFixed(2) + '"/>';
+    }
+    (flakes || []).forEach(function (f) { s += flake(f[0], f[1], f[2], f[3], f[4]); });
+    return '<svg class="tyb-wb-art" viewBox="0 0 ' + w + " " + h + '" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">' + s + "</svg>";
+  }
+  function miniFlake(sz, col) { return '<svg width="' + sz + '" height="' + sz + '" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + flake(12, 12, 9, col || "#E8CE7E", 1.8) + "</svg>"; }
+  function band() {
+    var cols = ["#0B2B22", "#C9A227", "#DC5D0E", "#123B2E", "#E8CE7E", "#F6EADC", "#f3b58c"], s = "", k = 7;
+    for (var i = 0; i < 36; i++) { k = (k * 9301 + 49297) % 233280; var w = 18 + (k % 3) * 8, hgt = 14 + (k % 4) * 6; s += '<rect x="' + (i * 24) + '" y="' + (40 - hgt) + '" width="' + w + '" height="' + hgt + '" fill="' + cols[k % cols.length] + '" opacity=".85"/>'; }
+    [[60, 18, 10], [250, 14, 8], [470, 20, 11], [690, 15, 9], [830, 22, 8]].forEach(function (f) { s += flake(f[0], f[1], f[2], "#0B2B22", 1.7); });
+    return '<svg class="tyb-wb-band" viewBox="0 0 860 44" preserveAspectRatio="xMinYMid meet" aria-hidden="true" focusable="false">' + s + "</svg>";
+  }
+  var ICON_LINK = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"/></svg>';
+  var ICON_SHARE = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>';
+
+  /* ---------- links ---------- */
+  function base() { return location.origin + location.pathname; }
+  function linkDetails() { return base() + "#programs/" + SLUG; }
+  function linkBook() { return base() + "#book/" + SLUG; }
+  function route() {
+    var h = (location.hash || "").replace(/^#\/?/, "").toLowerCase().replace(/\/+$/, "");
+    var q = new URLSearchParams(location.search), path = (location.pathname || "").replace(/\/+$/, "").toLowerCase();
+    if (h === "programs/" + SLUG || h === "programmes/" + SLUG || (q.get("program") || q.get("programme") || "").toLowerCase() === SLUG || /\/program(me)?s\/online-classes$/.test(path)) return "details";
+    if (h === "book/" + SLUG || (q.get("book") || "").toLowerCase() === SLUG || /\/book\/online-classes$/.test(path)) return "book";
+    if (h === "assessment" || h === "learning-development") return "assessment";
+    return null;
+  }
+  function setUrl(hash) {
+    if (!history.replaceState) return;
+    var q = new URLSearchParams(location.search); ["program", "programme"].forEach(function (k) { q.delete(k); }); if ((q.get("book") || "").toLowerCase() === SLUG) q.delete("book");
+    var qs = q.toString(); try { history.replaceState(null, "", location.pathname + (qs ? "?" + qs : "") + hash); } catch (e) {}
+  }
+  var toastEl = document.createElement("div"); toastEl.className = "tyb-wb-toast"; toastEl.setAttribute("role", "status"); toastEl.setAttribute("aria-live", "polite"); document.body.appendChild(toastEl);
+  function toast(t) { toastEl.textContent = t; toastEl.classList.add("show"); clearTimeout(toastEl._t); toastEl._t = setTimeout(function () { toastEl.classList.remove("show"); }, 2400); }
+  function copyText(url, done, fail) {
+    function legacy() {
+      var ta = document.createElement("textarea"); ta.value = url; ta.setAttribute("readonly", ""); ta.style.cssText = "position:fixed;top:-1000px;opacity:0;";
+      document.body.appendChild(ta); ta.select(); var ok = false; try { ok = document.execCommand("copy"); } catch (e) {} document.body.removeChild(ta);
+      ok ? done() : fail();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext !== false) navigator.clipboard.writeText(url).then(done, legacy); else legacy();
+  }
+
+  /* =====================  1. Online Classes card  ===================== */
+  var P = getProgram("online");
+  if (P) { P.feeEUR = 70; P.feeEGP = 2400; }
+  if (window.TYB_PRICING && TYB_PRICING.online) { TYB_PRICING.online.DE = 70; TYB_PRICING.online.EG = 2400; }
+  var ABOUT1 = "Live, interactive online chess classes delivered by professional, chess federation-certified coaches and International Chess Masters.";
+  var ABOUT2 = "Our structured curriculum combines chess education with cognitive development, helping participants improve their concentration, strategic thinking, decision-making and problem-solving skills.";
+  function onlineCard() {
+    var b = $$("#programsGrid .program-card").filter(function (c) { var x = $(".program-foot .btn-primary", c); return x && /openBooking\('online'\)/.test(x.getAttribute("onclick") || ""); })[0];
+    return b || null;
+  }
+  (function decorateCard() {
+    var c = onlineCard(); if (!c || c.classList.contains("tyb-wb-card") || !winterOn()) return;
+    c.classList.add("tyb-wb-card");
+    var body = $(".program-body", c), st = $(".program-status", body), photo = $(".program-photo", c);
+    var rib = document.createElement("div"); rib.className = "tyb-wb-ribbon"; rib.innerHTML = miniFlake(16) + "<span>Winter Break Online Chess Courses</span>";
+    body.insertBefore(rib, st ? st.nextSibling : body.firstChild);
+    if (photo) photo.insertAdjacentHTML("beforeend", artTile(120, 120, 3, [[88, 30, 13, "#F6EADC", 2], [30, 92, 9, "#F6EADC", 1.8]]).replace('class="tyb-wb-art"', 'class="tyb-wb-photo-art"'));
+    var age = $(".program-age", c); if (age) age.textContent = "Kids · Teens · Adults · Online";
+    var intro = $(".tyb-intro", body); if (intro) intro.textContent = ABOUT1 + " For Kids 7–13, Teens 14–19 and Adults 20+, at Beginner, Intermediate and Advanced level. Single sessions or 4-session packages.";
+  })();
+
+  /* =====================  2. Details window (Learn More)  ===================== */
+  var sov = document.createElement("div"); sov.className = "tyb-sheet-overlay"; sov.id = "tybWinterSheet"; document.body.appendChild(sov);
+  var sheetBack = null;
+  function priceTable() {
+    var r = region(), cols = r === "DE" ? ["DE"] : r === "EG" ? ["EG"] : r === "WW" ? [] : ["DE", "EG"];
+    var name = { DE: "Germany · EUR", EG: "Egypt · EGP" }, cur = { DE: "EUR", EG: "EGP" };
+    if (!cols.length) return '<p>Pricing for your location is available upon inquiry. <a href="#contact" data-wx>Get in touch</a> and we’ll confirm it with you.</p>';
+    return '<table class="tyb-wb-price"><thead><tr><th>Package</th>' + cols.map(function (c) { return "<th>" + name[c] + "</th>"; }).join("") + "</tr></thead><tbody>" +
+      PACKAGES.map(function (p) {
+        return "<tr><td><b>" + esc(p.name) + "</b><br><small>" + esc(p.desc) + "</small></td>" + cols.map(function (c) { var v = priceOf(p, cur[c]); return "<td>" + (v == null ? "<small>Price on request</small>" : "<b>" + money(v, cur[c]) + "</b>") + "</td>"; }).join("") + "</tr>";
+      }).join("") + "</tbody></table>" +
+      '<p style="font-size:12.5px;color:#6b5f52;">' + (cols.length > 1 ? "Prices are shown for your location once you choose it. " : "") + "Prices are fixed per location and never converted.</p>";
+  }
+  function list(a) { return "<ul>" + a.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>"; }
+  function chips(a) { return '<div class="tyb-chips">' + a.map(function (x) { return "<span>" + esc(x) + "</span>"; }).join("") + "</div>"; }
+  function openSheet(fromLink) {
+    var art = band().replace('class="tyb-wb-band"', 'class="tyb-wb-headart"').replace("xMinYMid meet", "xMidYMax slice");
+    sov.innerHTML = '<div class="tyb-sheet tyb-wb-sheet" role="dialog" aria-modal="true" aria-labelledby="tybWbTitle">' +
+      '<div class="tyb-sheet-head">' + art + '<div style="position:relative;z-index:1;"><div class="k">Winter Break Online Chess Courses</div><h3 id="tybWbTitle">Online Classes</h3><div class="tyb-wb-sub">Live online · Kids, Teens &amp; Adults · All levels</div></div>' +
+      '<div class="tyb-wb-acts"><button type="button" class="tyb-wb-icon" data-wcopy aria-label="Copy programme link" title="Copy link">' + ICON_LINK + '</button><button type="button" class="tyb-wb-icon" data-wshare aria-label="Share programme" aria-expanded="false" title="Share">' + ICON_SHARE + '</button><button type="button" class="tyb-wb-icon" data-wx aria-label="Close details">✕</button></div></div>' +
+      '<div class="tyb-wb-share" id="tybWbShare" role="menu">' +
+      '<a role="menuitem" target="_blank" rel="noopener" data-wsvc="wa"><span class="tyb-wb-dot" style="background:#1f6b3a"></span>WhatsApp</a>' +
+      '<a role="menuitem" target="_blank" rel="noopener" data-wsvc="fb"><span class="tyb-wb-dot" style="background:#123B2E"></span>Facebook</a>' +
+      '<a role="menuitem" data-wsvc="mail"><span class="tyb-wb-dot" style="background:#C9A227"></span>Email</a>' +
+      '<button type="button" role="menuitem" data-wcopy><span class="tyb-wb-dot" style="background:#DC5D0E"></span>Copy programme link</button>' +
+      '<button type="button" role="menuitem" data-wcopybook><span class="tyb-wb-dot" style="background:#E8CE7E"></span>Copy direct booking link</button>' +
+      (navigator.share ? '<button type="button" role="menuitem" data-wnative><span class="tyb-wb-dot" style="background:#0B2B22"></span>More options…</button>' : "") +
+      '<input type="text" readonly aria-label="Programme link" id="tybWbLinkBox"></div>' +
+      '<div class="tyb-sheet-body">' +
+      '<div class="tyb-sec"><h4>About the programme</h4><p>' + esc(ABOUT1) + "</p><p>" + esc(ABOUT2) + "</p></div>" +
+      '<div class="tyb-sec"><h4>Who is it for?</h4>' + chips(["Kids: 7–13 years", "Teens: 14–19 years", "Adults: 20+ years"]) + "</div>" +
+      '<div class="tyb-sec"><h4>Available levels</h4>' + chips(LEVELS) + "</div>" +
+      '<div class="tyb-sec tyb-wb-cols"><div><h4>Beginner curriculum</h4>' + list(["Chessboard setup and piece identification", "Piece movements and rules", "Fundamental strategies and tactics", "Introduction to checkmate patterns", "Playing with a chess clock", "Interactive games and guided practice"]) + "</div>" +
+      "<div><h4>Intermediate &amp; advanced curriculum</h4>" + list(["Tactical combinations", "Calculation and visualisation", "Strategic planning", "Positional understanding", "Game analysis", "Tournament preparation"]) + "</div></div>" +
+      '<div class="tyb-sec"><h4>What to expect</h4>' + list(["Live professional coaching", "Small groups according to age and skill level", "Interactive exercises and chess games", "Structured, level-appropriate curriculum"]) + "</div>" +
+      '<div class="tyb-sec"><h4>Focus areas</h4>' + chips(["Focus", "Decision-Making", "Problem-Solving", "Emotional Intelligence", "Collaborative Thinking", "Cognitive Agility"]) + "</div>" +
+      '<div class="tyb-sec"><h4>Packages &amp; pricing</h4>' + priceTable() + "</div>" +
+      "</div>" +
+      '<div class="tyb-sheet-foot"><button type="button" class="btn btn-outline" data-wx>Back to programmes</button><button type="button" class="btn btn-primary" data-wbook>Book Now</button></div></div>';
+    sheetBack = document.activeElement; sov.classList.add("open"); lockOn(true);
+    setUrl("#programs/" + SLUG);
+    var f = $("[data-wx]", sov); if (f && !fromLink) f.focus();
+  }
+  function closeSheet(keepUrl) {
+    if (!sov.classList.contains("open")) return;
+    sov.classList.remove("open"); lockOn(false);
+    if (!keepUrl) setUrl("#programs");
+    if (sheetBack && sheetBack.focus) { try { sheetBack.focus({ preventScroll: true }); } catch (e) {} }
+  }
+  function shareMenu(open) {
+    var m = $("#tybWbShare", sov), b = $("[data-wshare]", sov); if (!m) return;
+    var on = open == null ? !m.classList.contains("open") : open; m.classList.toggle("open", on); if (b) b.setAttribute("aria-expanded", on ? "true" : "false");
+    if (on) {
+      var url = linkDetails(), txt = "Winter Break Online Chess Courses — Train Your Brain for Agility";
+      $("[data-wsvc=wa]", m).href = "https://wa.me/?text=" + encodeURIComponent(txt + " " + url);
+      $("[data-wsvc=fb]", m).href = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(url);
+      $("[data-wsvc=mail]", m).href = "mailto:?subject=" + encodeURIComponent(txt) + "&body=" + encodeURIComponent("Live online chess classes for Kids, Teens and Adults:\n" + url);
+    }
+  }
+  function doCopy(url, msg) {
+    copyText(url, function () { toast(msg); }, function () {
+      shareMenu(true); var box = $("#tybWbLinkBox", sov); if (box) { box.value = url; box.style.display = "block"; box.focus(); box.select(); }
+      toast("Copy the link from the box");
+    });
+  }
+  sov.addEventListener("click", function (e) {
+    var t = e.target;
+    if (t === sov || t.closest("[data-wx]")) { closeSheet(); return; }
+    if (t.closest("[data-wcopy]")) { doCopy(linkDetails(), "Programme link copied!"); return; }
+    if (t.closest("[data-wcopybook]")) { doCopy(linkBook(), "Booking link copied!"); return; }
+    if (t.closest("[data-wshare]")) { shareMenu(); return; }
+    if (t.closest("[data-wnative]")) { navigator.share({ title: "Winter Break Online Chess Courses", text: "Live online chess classes — Train Your Brain for Agility", url: linkDetails() }).catch(function () {}); return; }
+    if (t.closest("[data-wsvc]")) { setTimeout(function () { shareMenu(false); }, 50); return; }
+    if (t.closest("[data-wbook]")) { closeSheet(true); window.openBooking("online"); return; }
+    if (!t.closest("#tybWbShare")) shareMenu(false);
+  });
+  window.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape" || !sov.classList.contains("open")) return;
+    var m = $("#tybWbShare", sov); if (m && m.classList.contains("open")) shareMenu(false); else closeSheet();
+  });
+  // the card's own Learn More button opens this window (it runs before the generic sheet)
+  window.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest(".tyb-learn"); if (!b) return;
+    var c = b.closest(".program-card"); if (!c || c !== onlineCard() || !winterOn()) return;
+    e.preventDefault(); e.stopPropagation(); openSheet();
+  }, true);
+  window.TYB_openOnlineDetails = openSheet;
+
+  /* =====================  3. Winter booking flow  ===================== */
+  var W = { active: false };
+  function freshW() { return { active: true, r: region(), ds: null, slot: null, cat: "", level: "", format: "", pkg: null, plan: "weekly", view: "pkg", priv: false }; }
+  var prevOpen = window.openBooking;
+  window.openBooking = function (id) {
+    if (id !== "online" || !winterOn()) { W.active = false; return prevOpen.apply(this, arguments); }
+    closeSheet(true);
+    W = freshW();
+    state.programId = "online"; state.monthDate = monthOf(firstOpenDay(W.r || "DE"));
+    state.selectedDateStr = null; state.selectedLocation = ONLINE_LOCATION; state.selectedSlot = null;
+    state.requestMode = false; state.waitlistMode = false; state.bookingMode = "group";
+    state.receiptDataUrl = null; state.receiptFileName = null; state.receiptMimeType = null;
+    state.form = freshForm(); state.method = null; state.ref = null; state.berlin = null; state.berlinNote = "";
+    state.currency = W.r && REG[W.r] ? REG[W.r].cur : "EUR";
+    window.TYB_flow = "prog"; state.step = 1;
+    overlay.classList.add("open"); window.renderStep();
+    if (!/^#book\//.test(location.hash)) setUrl("#book/" + SLUG);
+  };
+  function monthOf(ds) { var a = ds.split("-").map(Number); return new Date(a[0], a[1] - 1, 1); }
+  function firstOpenDay(r) {
+    var ds = todayIn(TZ[r] ? TZ[r].id : "Europe/Berlin"); if (ds < WINTER.start) ds = WINTER.start;
+    for (var i = 0; i < 400 && ds <= WINTER.end; i++, ds = addDays(ds, 1)) if (TZ[r] ? dayStatus(ds, r) !== "none" : true) return ds;
+    return WINTER.start;
+  }
+  function dots(n) { $$(".wizard-steps .dot").forEach(function (d) { var s = +d.getAttribute("data-step"); d.classList.toggle("active", s === n); d.classList.toggle("done", s < n); }); }
+  function hideHeadShare() { var b = document.getElementById("womenCopyBtn"); if (b) b.style.display = "none"; var m = document.getElementById("tybShareMenu"); if (m) m.style.display = "none"; }
+  function tzBar() { return W.r && TZ[W.r] ? '<div class="tyb-wb-tz">' + miniFlake(14) + "<span>" + REG[W.r].flag + " " + REG[W.r].name + " · All times in <b>" + esc(tzLine(W.r, W.slot ? W.slot.utc : null)) + "</b></span></div>" : ""; }
+  function foot(back, next, nextLabel, nextOff) {
+    modalFoot.innerHTML = (back ? '<button class="btn btn-outline" onclick="' + back + '">Back</button>' : '<button class="btn btn-outline" onclick="closeModal()">Cancel</button>') +
+      '<button class="btn btn-primary" ' + (nextOff ? "disabled" : "") + ' onclick="' + next + '">' + (nextLabel || "Continue") + "</button>";
+  }
+  function flow(on) { if (overlay.classList.contains("tyb-wb-flow") !== on) overlay.classList.toggle("tyb-wb-flow", on); }
+  var prevRender = window.renderStep;
+  var mhOnline = false;   // set by "Mental Health → Book a session": the practitioner booking offers online only
+  function onlineOnly() {
+    if (!mhOnline || state.programId !== "coaching_adults" || state.step !== 1) return;
+    $$("#modalBody .coach-opt").forEach(function (c) { if (/In Person \(Berlin\)/.test(c.textContent)) c.remove(); });
+    $$("#modalBody .coach-warn").forEach(function (c) { c.remove(); });
+    $$("#modalBody .coach-meta").forEach(function (c) { c.textContent = c.textContent.replace("Online or in person (Berlin)", "Online"); });
+    $$("#modalBody .coach-note").forEach(function (c) { c.textContent = c.textContent.replace(/\s*In person \(Berlin\):[^.]*\./, ""); });
+    if (/online or in Berlin/.test(modalTitle.textContent)) modalTitle.textContent = "One-to-one sessions, online";
+    if (modalTitle.textContent === "Online or in person?") modalTitle.textContent = "Online session";
+  }
+  window.renderStep = function () {
+    if (!(W.active && state.programId === "online") || W.priv) { flow(false); var r0 = prevRender.apply(this, arguments); onlineOnly(); return r0; }
+    modalProgName.textContent = "Online Classes · Winter Break";
+    if (state.step <= 5) {
+      flow(true); hideHeadShare();
+      return [s1, s2, s3, s4, s5][state.step - 1]();
+    }
+    flow(true);
+    var o = prevRender.apply(this, arguments);
+    modalProgName.textContent = "Online Classes · Winter Break";
+    addRows(); return o;
+  };
+  window.TYBW = {};
+  function go(n) { state.step = n; window.renderStep(); var b = document.getElementById("modalBody"); if (b) b.scrollTop = 0; }
+  TYBW.go = go;
+
+  // Step 1 — location
+  function s1() {
+    dots(1); modalTitle.textContent = "Step 1 · Select your location";
+    modalBody.innerHTML = '<p style="font-size:14px;color:#4a4038;line-height:1.6;margin-bottom:14px;">Prices, payment methods and session times depend on where you are. Times are shown in your location’s local time.</p><div class="tyb-wb-opts">' +
+      ["DE", "EG", "WW"].map(function (k) {
+        var R = REG[k], sub = k === "DE" ? "EUR · PayPal &amp; Revolut · Berlin time (Europe/Berlin)" : k === "EG" ? "EGP · InstaPay · Cairo time (Africa/Cairo)" : "Pricing available upon inquiry";
+        return '<button type="button" class="tyb-wb-opt ' + (W.r === k ? "active" : "") + '" onclick="TYBW.loc(\'' + k + '\')"><span class="f" aria-hidden="true">' + R.flag + '</span><span class="t"><b>' + R.name + "</b><small>" + sub + "</small></span></button>";
+      }).join("") + "</div>" +
+      (W.r === "WW" ? '<div class="notice">Online checkout from outside Germany and Egypt isn’t open yet, so no payment can be taken here. Please <a href="#contact" onclick="closeModal()">get in touch</a> and we’ll confirm the price, a suitable time and payment details with you.</div>' : "");
+    foot(null, "TYBW.go(2)", "Continue", !(W.r === "DE" || W.r === "EG"));
+  }
+  TYBW.loc = function (k) {
+    if (W.r !== k) { W.ds = null; W.slot = null; state.selectedDateStr = null; state.selectedSlot = null; }
+    W.r = k; if (UX().setRegion) UX().setRegion(k);
+    state.currency = REG[k].cur; state.method = null;
+    if (TZ[k]) state.monthDate = monthOf(firstOpenDay(k));
+    s1();
+  };
+
+  // Step 2 — date
+  function s2() {
+    dots(2); modalTitle.textContent = "Step 2 · Choose a date";
+    var y = state.monthDate.getFullYear(), m = state.monthDate.getMonth(), first = new Date(y, m, 1).getDay(), dim = new Date(y, m + 1, 0).getDate(), today = todayIn(TZ[W.r].id), cells = "";
+    for (var i = 0; i < first; i++) cells += '<div class="cal-day pad"></div>';
+    for (var d = 1; d <= dim; d++) {
+      var ds = y + "-" + pad(m + 1) + "-" + pad(d), st = dayStatus(ds, W.r), ok = st === "available" || st === "limited";
+      cells += '<div class="cal-day status-' + st + (ds === today ? " today" : "") + (ds === W.ds ? " selected" : "") + '"' + (ok ? ' role="button" tabindex="0" aria-label="' + esc(niceDate(ds)) + '" onclick="TYBW.date(\'' + ds + '\')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();TYBW.date(\'' + ds + '\')}"' : "") + ">" + d + "</div>";
+    }
+    var minM = monthOf(WINTER.start > today ? WINTER.start : today), maxM = monthOf(WINTER.end), cur = new Date(y, m, 1);
+    modalBody.innerHTML = tzBar() +
+      '<div class="cal-head"><h4>' + cur.toLocaleString("en-GB", { month: "long", year: "numeric" }) + '</h4><div class="cal-nav"><button onclick="TYBW.month(-1)" aria-label="Previous month" ' + (cur <= minM ? "disabled" : "") + '>‹</button><button onclick="TYBW.month(1)" aria-label="Next month" ' + (cur >= maxM ? "disabled" : "") + ">›</button></div></div>" +
+      '<div class="cal-grid"><div class="cal-dow">Sun</div><div class="cal-dow">Mon</div><div class="cal-dow">Tue</div><div class="cal-dow">Wed</div><div class="cal-dow">Thu</div><div class="cal-dow">Fri</div><div class="cal-dow">Sat</div>' + cells + "</div>" +
+      '<div class="cal-legend"><span><span class="legend-swatch" style="background:#DDEFE0;border:1.5px solid #b9dcc0;"></span>Available</span><span><span class="legend-swatch" style="background:#FBF0D2;border:1.5px solid #eecf7a;"></span>Limited</span><span><span class="legend-swatch" style="background:#EFE6DE;border:1.5px solid #ddd0c2;"></span>Fully booked</span><span><span class="legend-swatch" style="background:var(--terracotta);"></span>Selected</span></div>' +
+      '<p style="font-size:12.5px;color:#6b5f52;margin-top:12px;">Winter Break classes run every day, including weekends, from Monday 21 December 2026.</p>';
+    foot("TYBW.go(1)", "TYBW.go(3)", "Continue", !W.ds);
+  }
+  TYBW.month = function (k) { state.monthDate = new Date(state.monthDate.getFullYear(), state.monthDate.getMonth() + k, 1); s2(); };
+  TYBW.date = function (ds) { if (W.ds !== ds) { W.slot = null; state.selectedSlot = null; } W.ds = ds; state.selectedDateStr = ds; s2(); };
+
+  // Step 3 — time
+  function s3() {
+    dots(3); modalTitle.textContent = "Step 3 · Pick a time";
+    var other = W.r === "DE" ? "EG" : "DE";
+    var html = slotsFor(W.ds, W.r).map(function (s) {
+      var off = s.past || s.full, sel = W.slot && W.slot.utc === s.utc;
+      var tag = s.past ? '<span class="tag tag-full">Time passed</span>' : s.full ? '<span class="tag tag-full">Fully booked</span>' : '<span class="tag ' + (s.left <= 2 ? "tag-limited" : "tag-open") + '">' + s.left + (s.left === 1 ? " place left" : " places left") + "</span>";
+      return '<button type="button" class="slot tyb-wb-slot ' + (sel ? "selected" : "") + (off ? " booked" : "") + '" ' + (off ? 'disabled aria-disabled="true"' : 'onclick="TYBW.slot(' + s.utc + ')"') + '><span class="slot-main"><span class="slot-time">' + s.label + '</span><span class="slot-sub">' + TZ[W.r].city + " time · " + hm(s.utc, TZ[other].id) + " in " + TZ[other].city + "</span></span>" + tag + "</button>";
+    }).join("");
+    modalBody.innerHTML = tzBar() + '<p style="font-family:var(--mono);font-size:12.5px;color:var(--terracotta);text-transform:uppercase;margin-bottom:14px;">' + esc(niceDate(W.ds)) + "</p>" +
+      '<div class="slot-grid">' + (html || '<p style="color:#6b5f52;font-size:14px;">No time slots on this date — please choose another.</p>') + "</div>";
+    foot("TYBW.go(2)", "TYBW.go(4)", "Continue", !W.slot);
+  }
+  TYBW.slot = function (utc) {
+    var s = slotsFor(W.ds, W.r).filter(function (x) { return x.utc === utc; })[0];
+    if (!s || s.past || s.full) { s3(); return; }
+    W.slot = s; state.selectedSlot = ampm(s.h) + " \u2013 " + ampm(s.h + 1); state.waitlistMode = false; s3();
+  };
+
+  // Step 4 — details (existing fields + category, level, format)
+  function seg(name, opts, cur) { return '<div class="tyb-wb-seg" role="radiogroup">' + opts.map(function (o) { return '<button type="button" role="radio" aria-checked="' + (o === cur) + '" class="' + (o === cur ? "active" : "") + '" onclick="TYBW.pick(\'' + name + "','" + o.replace(/'/g, "\\'") + '\')">' + esc(o) + "</button>"; }).join("") + "</div>"; }
+  function s4() {
+    dots(4); modalTitle.textContent = "Step 4 · Participant details";
+    var f = state.form;
+    modalBody.innerHTML = tzBar() +
+      '<div class="tyb-wb-field"><label>Participant category</label>' + seg("cat", CATS, W.cat) + "</div>" +
+      '<div class="tyb-wb-field"><label>Chess experience</label>' + seg("level", LEVELS, W.level) + "</div>" +
+      '<div class="tyb-wb-field"><label>Preferred format</label>' + seg("format", FORMATS, W.format) +
+      (W.format === FORMATS[1] ? '<p style="font-size:12.5px;color:#6b5f52;margin-top:8px;">Private coaching is arranged through our private coaching request — no group price is applied. Continue to send your request.</p>' : "") + "</div>" +
+      '<div class="field" style="margin-bottom:12px;"><label>Participant name</label><input type="text" id="fParticipantName" value="' + esc(f.participantName) + '" autocomplete="name"></div>' +
+      '<div class="field" style="margin-bottom:12px;"><label>Participant age (optional)</label><input type="text" inputmode="numeric" id="fParticipantAge" value="' + esc(f.participantAge) + '" placeholder="e.g. 9"></div>' +
+      '<div class="field" style="margin-bottom:12px;"><label>Parent / guardian or contact name (if different)</label><input type="text" id="fContactName" value="' + esc(f.contactName) + '" placeholder="Required for Kids &amp; Teens"></div>' +
+      '<div class="field" style="margin-bottom:12px;"><label>Email</label><input type="email" id="fEmail" value="' + esc(f.email) + '" autocomplete="email" inputmode="email" placeholder="you@example.com"></div>' +
+      '<div class="field" style="margin-bottom:12px;"><label>Mobile number</label><input type="tel" id="fPhone" value="' + esc(f.phone) + '" autocomplete="tel" inputmode="tel"></div>' +
+      '<div class="field"><label>Note (optional)</label><textarea id="fNote" rows="2" placeholder="Anything we should know?">' + esc(f.note) + "</textarea></div>" +
+      '<p id="detailsMsg" style="font-size:12.5px;color:#8a3d0c;font-family:var(--mono);margin-top:10px;"></p>';
+    foot("TYBW.go(3)", "TYBW.details()", W.format === FORMATS[1] ? "Continue to private request" : "Continue");
+  }
+  function grab() {
+    ["participantName:fParticipantName", "participantAge:fParticipantAge", "contactName:fContactName", "email:fEmail", "phone:fPhone", "note:fNote"].forEach(function (p) {
+      var a = p.split(":"), el = document.getElementById(a[1]); if (el) state.form[a[0]] = el.value.trim();
+    });
+  }
+  TYBW.pick = function (k, v) { grab(); W[k] = v; s4(); };
+  TYBW.details = function () {
+    grab(); var f = state.form, msg = document.getElementById("detailsMsg");
+    function bad(t) { if (msg) msg.textContent = t; }
+    if (!W.cat) return bad("Please choose the participant category.");
+    if (!W.level) return bad("Please choose the chess experience level.");
+    if (!W.format) return bad("Please choose the preferred format.");
+    if (!f.participantName || !f.email || !f.phone) return bad("Please fill in name, email and mobile number.");
+    if (!/^\S+@\S+\.\S+$/.test(f.email)) return bad("Please enter a valid email address.");
+    if (W.cat !== CATS[2] && !f.contactName) return bad("Please add a parent / guardian name for Kids and Teens.");
+    if (W.format === FORMATS[1]) return toPrivate();
+    W.view = "pkg"; go(5);
+  };
+  // Private coaching inquiry → the site's existing private-session request (no group prices)
+  function toPrivate() {
+    W.priv = true; state.bookingMode = "private"; state.step = 1; flow(false);
+    prevRender();
+    var loc = document.getElementById("psLocation");
+    if (loc) { var has = Array.prototype.some.call(loc.options, function (o) { return o.text === ONLINE_LOCATION; }); if (!has) loc.insertAdjacentHTML("afterbegin", "<option>" + ONLINE_LOCATION + "</option>"); loc.value = ONLINE_LOCATION; var fl = loc.closest(".field"); if (fl) fl.style.display = ""; }
+    function set(id, v) { var e = document.getElementById(id); if (e && !e.value) e.value = v; }
+    var f = state.form, t = W.slot ? W.slot.label + " " + tzLine(W.r, W.slot.utc) : "";
+    set("psDays", W.ds ? niceDate(W.ds) : ""); set("psTime", t); set("psName", f.participantName); set("psEmail", f.email);
+    var n = document.getElementById("psNotes");
+    if (n) n.value = ["Online Classes (Winter Break) — private coaching inquiry", "Participant category: " + W.cat, "Chess level: " + W.level, "Location: " + REG[W.r].name, "Contact: " + (f.contactName || f.participantName) + " · " + f.phone, f.participantAge ? "Age: " + f.participantAge : "", f.note ? "Note: " + f.note : ""].filter(Boolean).join("\n");
+    modalProgName.textContent = "Online Classes · Private coaching inquiry";
+  }
+
+  // Step 5 — package, then Step 6 — summary
+  function planDates() {
+    if (!W.pkg || W.pkg.sessions < 2 || W.plan === "later") return [];
+    var out = [], step = W.plan === "daily" ? 1 : 7;
+    for (var i = 1; i < W.pkg.sessions; i++) {
+      var ds = addDays(W.ds, i * step), u = zonedToUtc(ds, W.slot.h, TZ[W.r].id), inCal = ds <= WINTER.end;
+      out.push({ ds: ds, utc: u, ok: inCal && seatsLeft(u) > 0, inCal: inCal });
+    }
+    return out;
+  }
+  function planHtml(edit) {
+    if (!W.pkg || W.pkg.sessions < 2) return "";
+    var rest = W.pkg.sessions - 1, pd = planDates();
+    return '<div class="tyb-wb-plan"><h5>How your remaining ' + rest + " sessions are scheduled</h5>" +
+      "<p>Session 1 is the date and time you selected (" + esc(niceDate(W.ds, { year: undefined })) + ", " + W.slot.label + "). Choose how you’d like the other " + rest + " to run:</p>" +
+      (edit ? ["weekly:Same time, once a week (recommended)", "daily:Same time, on the following days", "later:I’ll choose the dates later with the team"].map(function (o) {
+        var a = o.split(":"); return '<label><input type="radio" name="wbPlan" value="' + a[0] + '" ' + (W.plan === a[0] ? "checked" : "") + ' onchange="TYBW.plan(\'' + a[0] + '\')"><span>' + a[1] + "</span></label>";
+      }).join("") : "<p><b>" + ({ weekly: "Same time, once a week", daily: "Same time, on the following days", later: "Dates chosen later with the team" })[W.plan] + "</b></p>") +
+      (pd.length ? "<ol start=\"2\">" + pd.map(function (x) { return "<li>" + esc(niceDate(x.ds, { year: undefined })) + ", " + W.slot.label + " — " + (x.ok ? '<span class="ok">place available</span>' : x.inCal ? '<span class="no">full — we’ll offer another time</span>' : '<span class="no">after the winter calendar — to be confirmed</span>') + "</li>"; }).join("") + "</ol>" : "") +
+      "<p style=\"margin-top:8px;\">Our team confirms every date by email once your payment is verified. Any remaining session can be moved with at least 3 days’ notice, in line with our booking terms.</p></div>";
+  }
+  function s5() {
+    if (W.view === "sum") return s6();
+    dots(5); modalTitle.textContent = "Step 5 · Select a package";
+    var cur = REG[W.r].cur;
+    modalBody.innerHTML = tzBar() + '<div class="tyb-wb-opts" role="radiogroup">' + PACKAGES.map(function (p) {
+      var v = priceOf(p, cur), off = v == null;
+      return '<button type="button" role="radio" aria-checked="' + (W.pkg === p) + '" class="tyb-wb-opt ' + (W.pkg === p ? "active" : "") + '" ' + (off ? "disabled" : 'onclick="TYBW.pkg(\'' + p.id + '\')"') + '><span class="t"><b>' + p.name + "</b><small>" + p.desc + (p.sessions > 1 ? " · first session on your selected date" : "") + (off ? " · not yet available online for " + REG[W.r].name + " — <a href=\"#contact\" onclick=\"event.stopPropagation();closeModal()\">ask us</a>" : "") + '</small></span><span class="p">' + money(v, cur) + "</span></button>";
+    }).join("") + "</div>" + planHtml(true);
+    foot("TYBW.go(4)", "TYBW.toSummary()", "Continue", !W.pkg);
+  }
+  TYBW.pkg = function (id) { W.pkg = PACKAGES.filter(function (p) { return p.id === id; })[0]; state.form.sessions = String(W.pkg.sessions); s5(); };
+  TYBW.plan = function (v) { W.plan = v; s5(); };
+  TYBW.toSummary = function () { if (!W.pkg) return; W.view = "sum"; s5(); var b = document.getElementById("modalBody"); if (b) b.scrollTop = 0; };
+  TYBW.backToPkg = function () { W.view = "pkg"; s5(); };
+  function s6() {
+    dots(6); modalTitle.textContent = "Step 6 · Booking summary";
+    var cur = REG[W.r].cur, total = priceOf(W.pkg, cur), other = W.r === "DE" ? "EG" : "DE";
+    state.currency = cur;
+    var methods = paymentMethodsFor(cur, P.title);
+    if (!state.method || !methods.some(function (m) { return m.label === state.method; })) state.method = methods.length ? methods[0].label : null;
+    modalBody.innerHTML = tzBar() + '<div class="summary-box">' +
+      row("Programme", "Online Classes — Winter Break Online Chess Courses") + row("Participant", esc(state.form.participantName)) +
+      row("Participant category", W.cat) + row("Chess level", W.level) + row("Format", "Small-group coaching · Live online (Google Meet)") +
+      row("Date", niceDate(W.ds)) + row("Time", W.slot.label) + row("Time zone", tzLine(W.r, W.slot.utc)) +
+      row("Same session in " + TZ[other].city, hm(W.slot.utc, TZ[other].id) + "–" + hm(W.slot.end, TZ[other].id)) +
+      row("Package", W.pkg.name + " · " + W.pkg.desc) + "</div>" + planHtml(false) +
+      '<div class="tyb-wb-total"><span>Total · ' + cur + "</span><b>" + money(total, cur) + "</b></div>" +
+      (methods.length > 1 ? '<div class="tourn-label" style="margin-top:4px;">Choose a payment method</div><div class="tourn-payment-row">' + methods.map(function (m) { return '<span class="pay-tag pay-tag-select ' + (m.label === state.method ? "active" : "") + '" role="button" tabindex="0" onclick="TYBW.method(\'' + m.label + '\')">' + m.label + "</span>"; }).join("") + "</div>"
+        : '<div class="tourn-label" style="margin-top:4px;">Payment method</div><div class="payment-method-fixed">' + (methods[0] ? methods[0].label : "") + "</div>") +
+      '<p style="font-size:12.5px;color:#6b5f52;margin-top:12px;">Next: pay ' + money(total, cur) + " with " + esc(state.method || "") + ", upload your confirmation and confirm — the same secure steps as every TYB booking.</p>";
+    foot("TYBW.backToPkg()", "TYBW.toPay()", "Continue to payment", !state.method);
+  }
+  function row(k, v) { return '<div class="row"><span>' + k + "</span><b>" + v + "</b></div>"; }
+  TYBW.method = function (m) { state.method = m; s6(); };
+  TYBW.toPay = function () {
+    if (!W.slot || seatsLeft(W.slot.utc) === 0 || W.slot.utc <= Date.now()) { modalBody.insertAdjacentHTML("afterbegin", '<div class="notice" style="margin:0 0 12px;">That time is no longer available — please choose another.</div>'); W.slot = null; state.selectedSlot = null; setTimeout(function () { go(3); }, 1400); return; }
+    state.selectedDateStr = W.ds; state.selectedLocation = ONLINE_LOCATION; state.currency = REG[W.r].cur; state.form.sessions = String(W.pkg.sessions);
+    go(6);      // Step 7: the site's existing payment proof + confirmation
+  };
+  // the selected package sets the amount everywhere downstream (confirm screen, booking payload)
+  var prevFee = window.feeInCurrency;
+  window.feeInCurrency = function (p, c) {
+    if (p && p.id === "online" && W.active && !W.priv && W.pkg) return priceOf(W.pkg, c);
+    return prevFee.apply(this, arguments);
+  };
+  // extra rows (package, time zone, category, level) on the existing payment / confirm / done screens
+  function addRows() {
+    if (!W.pkg || !W.slot) return;
+    var box = $("#modalBody .summary-box"); if (!box || box.getAttribute("data-wb")) return;
+    box.setAttribute("data-wb", "1");
+    $$(".row", box).forEach(function (r) { var k = ($("span", r) || {}).textContent || ""; if (/^Sessions$/.test(k)) r.remove(); if (/^Time$/.test(k)) { $("b", r).textContent = W.slot.label + " (" + TZ[W.r].city + " time)"; } });
+    box.insertAdjacentHTML("beforeend", row("Time zone", tzLine(W.r, W.slot.utc)) + row("Category · level", esc(W.cat + " · " + W.level)) + row("Package", esc(W.pkg.name + " (" + W.pkg.sessions + (W.pkg.sessions > 1 ? " sessions" : " session") + ")")));
+  }
+  var prevDone = window.renderStepDone;
+  window.renderStepDone = function (program) {
+    var o = prevDone.apply(this, arguments);
+    if (program && program.id === "online" && W.active && !W.priv && W.slot) {
+      addRows(); var k = utcKey(W.slot.utc); visitBooked[k] = (visitBooked[k] || 0) + 1;
+      var mb = document.getElementById("modalBody"), lbl = state.selectedSlot + " (" + TZ[W.r].city + " time, " + TZ[W.r].id + ")";
+      $$("*", mb).forEach(function (el) { if (el.children.length === 0 && el.textContent.indexOf(state.selectedSlot) !== -1 && el.textContent.indexOf(TZ[W.r].id) === -1) el.textContent = el.textContent.split(state.selectedSlot).join(lbl); });
+    }
+    return o;
+  };
+  // structured fields for the booking backend (time zone + UTC timestamps, package, category, level)
+  var prevBackend = window.callBookingBackend;
+  window.callBookingBackend = function (action, payload) {
+    try {
+      if (action === "booking" && payload && payload.program === P.title && W.active && !W.priv && W.slot && W.pkg) {
+        var pd = planDates(), tz = TZ[W.r].id;
+        payload.winterBreak = true; payload.region = REG[W.r].name; payload.timeZone = tz; payload.utcOffset = utcLabel(W.slot.utc, tz);
+        payload.startUtc = new Date(W.slot.utc).toISOString(); payload.endUtc = new Date(W.slot.end).toISOString();
+        payload.localStart = W.ds + "T" + pad(W.slot.h) + ":00"; payload.localEnd = W.ds + "T" + pad(W.slot.h + 1) + ":00";
+        payload.package = W.pkg.name; payload.packageSessions = W.pkg.sessions; payload.participantCategory = W.cat; payload.chessLevel = W.level; payload.format = "Small-group coaching";
+        payload.remainingSessionsPlan = W.plan; payload.proposedSessionsUtc = pd.map(function (x) { return new Date(x.utc).toISOString(); });
+        payload.notes = [payload.notes, "[Winter Break Online Chess Courses] " + W.pkg.name + " (" + W.pkg.sessions + ") · " + W.cat + " · " + W.level + " · " + W.slot.label + " " + tz + " (" + payload.startUtc + ")" + (pd.length ? " · proposed: " + pd.map(function (x) { return x.ds; }).join(", ") : "")].filter(Boolean).join("\n");
+      }
+      if (action === "tournament" && payload && T.key) {
+        var lk = TOURN.lichess[T.key] || "";
+        payload.competition = T.aud === "kids" ? "Kids’ Tournament" : "Adults’ Tournament"; payload.chessLevel = T.level; payload.competitionKey = T.key;
+        payload.lichessLink = lk; payload.platform = "Lichess"; payload.startUtc = new Date(tStartUtc(payload.date)).toISOString(); payload.timeZone = tTz();
+        payload.notes = [payload.notes, "[Winter Break Online Chess Tournament] " + payload.competition + " · " + T.level + " · " + payload.time + " · Lichess: " + (lk || "link to be assigned")].filter(Boolean).join("\n");
+      }
+    } catch (e) {}
+    return prevBackend.apply(this, arguments);
+  };
+  new MutationObserver(function () {
+    if (overlay.classList.contains("open")) return;
+    flow(false); mhOnline = false;
+    if (/^#book\//i.test(location.hash) || (new URLSearchParams(location.search).get("book") || "").toLowerCase() === SLUG) setUrl("#programs");
+  }).observe(overlay, { attributes: true, attributeFilter: ["class"] });
+
+  /* =====================  4. Winter Break tournaments  ===================== */
+  var T = { ds: null, aud: null, level: null, key: null };
+  var TT = (typeof TOURNAMENTS !== "undefined" ? TOURNAMENTS : []).filter(function (t) { return t.id === TOURN.id; })[0];
+  function tStartUtc(ds) { return zonedToUtc(ds, TOURN.cairoHour, "Africa/Cairo"); }
+  function tTz() { var r = region(); return r === "DE" ? "Europe/Berlin" : "Africa/Cairo"; }
+  function tTime(ds) {
+    var r = region(), u = tStartUtc(ds || T.ds || nextT()[0] || TOURN.start);
+    if (r === "DE") return hm(u, "Europe/Berlin") + " Berlin time (" + hm(u, "Africa/Cairo") + " Cairo)";
+    if (r === "EG") return hm(u, "Africa/Cairo") + " Cairo time (" + hm(u, "Europe/Berlin") + " Berlin)";
+    return hm(u, "Africa/Cairo") + " Cairo time / " + hm(u, "Europe/Berlin") + " Berlin time";
+  }
+  function nextT(n) {
+    var out = [], ds = todayIn("Africa/Cairo"); if (ds < TOURN.start) ds = TOURN.start;
+    var ex = TT && TT.excludedDates ? TT.excludedDates : [];
+    for (var i = 0; out.length < (n || 9) && i < 200; i++, ds = addDays(ds, 1)) {
+      var dow = new Date(ds + "T12:00:00Z").getUTCDay();
+      if (TOURN.weekdays.indexOf(dow) !== -1 && ex.indexOf(ds) === -1 && tStartUtc(ds) > Date.now()) out.push(ds);
+    }
+    return out;
+  }
+  function audOf(ds) { if (!ds) return null; var d = new Date(ds + "T12:00:00Z").getUTCDay(); return d === 5 ? "kids" : (d === 6 || d === 0) ? "adults" : null; }   // Fridays: Kids · Saturdays & Sundays: Adults
+  function tLeft(key) { return Math.max(0, (TT ? TT.maxParticipants : 30) - (TOURN.registered[key] || 0)); }
+  if (TT) {
+    TT.name = "Winter Break Online Chess Tournament"; TT.city = "Online · Lichess"; TT.mode = "online"; TT.weekdays = TOURN.weekdays.slice();
+    TT.byDay = {}; TOURN.weekdays.forEach(function (d) { TT.byDay[d] = { audience: "Kids & Adults", currency: "EGP", entryFeeEGP: 250, entryFeeEUR: 5 }; });
+    try { Object.defineProperty(TT, "time", { configurable: true, get: function () { return tTime(); } }); } catch (e) {}
+    var prevUpcoming = window.upcomingTournamentDates;
+    window.upcomingTournamentDates = function (t, count) { return t && t.id === TOURN.id ? nextT(count) : prevUpcoming.apply(this, arguments); };
+    var prevDay = window.tournamentDayInfo;
+    window.tournamentDayInfo = function (t, ds) {
+      var di = prevDay.apply(this, arguments);
+      if (!t || t.id !== TOURN.id) return di;
+      var aud = audOf(ds); if (!aud || ds < TOURN.start) return null;
+      var r = region(), A = aud === "kids" ? "Kids" : "Adults";
+      if (!r || !di) di = aud === "adults" ? { currency: "EUR", fee: 5 } : { currency: "EGP", fee: 250 };   // existing fees until a location is chosen
+      return { audience: A + "’ Tournament", currency: di.currency, fee: di.fee };
+    };
+    function shortDate(ds) { return new Date(ds + "T12:00:00Z").toLocaleDateString("en-GB", { timeZone: "UTC", weekday: "short", day: "numeric", month: "short" }); }
+    window.tournamentCardHtml = function (t) {
+      if (t.id !== TOURN.id) return "";
+      var dates = nextT(9); if (T.ds && dates.indexOf(T.ds) === -1) T.ds = null;
+      var key = T.ds ? T.ds + "|" + audOf(T.ds) : null, left = key ? tLeft(key) : null, full = key && left <= 0;
+      var action = '<p class="tourn-date-prompt">Choose a date above, then register and pay through the same step-by-step booking flow used for courses.</p>';
+      if (T.ds) action = '<div class="tourn-selected-date">Registering for <b>' + esc(niceDate(T.ds)) + "</b>, " + esc(tTime(T.ds)) + " — " + (audOf(T.ds) === "kids" ? "Kids’" : "Adults’") + " Tournament</div>" +
+        (full ? '<div class="tourn-pay-msg">This tournament is at capacity.</div>' : '<button type="button" class="btn btn-primary btn-sm" onclick="openTournamentBooking(\'' + t.id + "','" + T.ds + '\')">Register &amp; Pay</button>');
+      return '<div class="tourn-card tyb-wb-tcard">' +
+        "<h4>" + miniFlake(18, "#C9A227") + " Winter Break Online Chess Tournaments</h4>" +
+        '<div class="tourn-sub">Online · Hosted on Lichess</div>' +
+        '<div class="tourn-recurring">Fridays (Kids) · Saturdays &amp; Sundays (Adults) at ' + esc(tTime(T.ds)) + "</div>" +
+        '<div class="tourn-grid"><div><span class="k">Format</span><span class="v">' + esc(t.format) + '</span></div><div><span class="k">Rounds</span><span class="v">' + t.rounds + "</span></div>" +
+        '<div><span class="k">Participants</span><span class="v">min ' + t.minParticipants + " · max " + t.maxParticipants + '</span></div><div><span class="k">Remaining places</span><span class="v">' + (key ? (left > 0 ? left : "Booking Closed") : t.maxParticipants) + "</span></div></div>" +
+        '<div class="tourn-date-picker"><div class="tourn-label">Choose a date</div><div class="tourn-date-buttons">' +
+        (dates.length ? dates.map(function (ds) { return '<button type="button" class="loc-tab ' + (ds === T.ds ? "active" : "") + '" onclick="TYBW.tdate(\'' + ds + '\')">' + shortDate(ds) + ' <span class="tyb-wb-aud">' + (audOf(ds) === "kids" ? "Kids" : "Adults") + "</span></button>"; }).join("") : "New dates coming soon.") + "</div></div>" +
+        '<div class="tourn-fee-panel">' + action + "</div>" +
+        '<div class="tourn-note">Your Lichess tournament link will be sent to you by email after your payment has been confirmed.</div>' +
+        '<div class="tourn-contact">Questions? <a href="mailto:info@trainyourbrainforagility.com">info@trainyourbrainforagility.com</a></div></div>';
+    };
+    TYBW.tdate = function (ds) { T.ds = ds; T.aud = audOf(ds); T.key = ds + "|" + T.aud; renderTournaments(); };
+    var prevTOpen = window.openTournamentBooking;
+    window.openTournamentBooking = function (id, ds) {
+      if (id === TOURN.id) { T.ds = ds; T.aud = audOf(ds); T.key = ds + "|" + T.aud; T.level = null; }
+      return prevTOpen.apply(this, arguments);
+    };
+    // chess experience is asked with the participant details
+    var prevTSubmit = window.submitTournDetails;
+    window.submitTournDetails = function () {
+      if (tournState.tournamentId === TOURN.id) {
+        var sel = document.getElementById("tfLevel"), msg = document.getElementById("tournDetailsMsg");
+        if (sel && !sel.value) { if (msg) msg.textContent = "Please choose the chess experience level."; return; }
+        if (sel) T.level = sel.value;
+      }
+      return prevTSubmit.apply(this, arguments);
+    };
+    var prevTStep = window.renderTournStep;
+    window.renderTournStep = function () {
+      var o = prevTStep.apply(this, arguments);
+      if (tournState.tournamentId === TOURN.id && T.key) {
+        flow(false);
+        modalProgName.textContent = "Winter Break Online Chess Tournament";
+        var box = $("#modalBody .summary-box");
+        if (box && !box.getAttribute("data-wb")) {
+          box.setAttribute("data-wb", "1");
+          var comp = (T.aud === "kids" ? "Kids’ Tournament" : "Adults’ Tournament"), had = false;
+          $$(".row", box).forEach(function (r) { var k = $("span", r); if (k && k.textContent === "Audience") { k.textContent = "Competition"; $("b", r).textContent = comp; had = true; } });
+          if (!had) box.insertAdjacentHTML("beforeend", row("Competition", comp));
+          box.insertAdjacentHTML("beforeend", (T.level ? row("Chess experience", esc(T.level)) : "") + row("Platform", "Lichess (online)"));
+        }
+        if (tournState.step === 3 && !document.getElementById("tfLevel")) {
+          var age = document.getElementById("tfAge"), fld = age && age.closest(".field");
+          if (fld) fld.insertAdjacentHTML("afterend", '<div class="field" style="margin-bottom:12px;"><label>Chess experience</label><select id="tfLevel"><option value="">Select your level</option>' + LEVELS.map(function (l) { return "<option" + (T.level === l ? " selected" : "") + ">" + l + "</option>"; }).join("") + "</select></div>");
+        }
+        if (tournState.step === 5) {
+          var lk = TOURN.lichess[T.key];
+          $("#modalBody").insertAdjacentHTML("beforeend", '<div class="notice" style="margin-top:14px;">' + (lk ? 'Your Lichess tournament: <a href="' + esc(lk) + '" target="_blank" rel="noopener">' + esc(lk) + "</a>" : "Your Lichess tournament link will be sent to you by email after your payment has been confirmed.") + "</div>");
+          TOURN.registered[T.key] = (TOURN.registered[T.key] || 0) + 1;
+        }
+      }
+      return o;
+    };
+  }
+  (function tournamentHead() {
+    var sec = $("#tournaments"); if (!sec) return;
+    var head = $(".section-head", sec); if (!head) return;
+    var h2 = $("h2", head), ps = $$(":scope > p", head);
+    if (h2) h2.textContent = "Winter Break Online Chess Tournaments";
+    if (ps[0]) ps[0].textContent = "Challenge your thinking. Compete. Connect. Make every move count.";
+    head.insertAdjacentHTML("afterbegin", band());
+    var kids = $(".tyb-tkids", head); if (kids) kids.innerHTML = "<b>Fridays: Kids’ tournament · Saturdays &amp; Sundays: Adults’ tournament — online on Lichess.</b>";
+    var art = $(".tourn-art img", sec); if (art) art.alt = "Winter Break Online Chess Tournaments";
+    if (window.renderTournaments) { try { renderTournaments(); } catch (e) {} }
+  })();
+  // admin (?admin=1): which competitions still need a Lichess link
+  (function adminList() {
+    if (!/[?&]admin=1\b/.test(location.search)) return;
+    var bar = document.getElementById("fypAdminBar"); if (!bar) return;
+    var rows = nextT(9).map(function (ds) { return [audOf(ds)].map(function (a) { var k = ds + "|" + a, l = TOURN.lichess[k]; return '<div style="display:flex;gap:10px;flex-wrap:wrap;"><code>"' + k + '"</code><span>' + (l ? "✓ " + esc(l) : "— no Lichess link yet") + "</span><span>" + (TOURN.registered[k] || 0) + " registered</span></div>"; }).join(""); }).join("");
+    bar.insertAdjacentHTML("beforeend", '<div style="background:#0B2B22;color:#F6EADC;font-family:var(--mono);font-size:12px;padding:14px 18px;line-height:1.7;"><b>Winter Break tournaments — Lichess links</b> (edit TOURN.lichess in the tyb-winter-js script)' + rows + "</div>");
+  })();
+
+  /* =====================  5. Find Your Programme | Learning & Development  ===================== */
+  var GOALS = [
+    ["Focus & Concentration", ["kids", "online", "sports"]],
+    ["Memory & Pattern Recognition", ["online", "kids", "tournament"]],
+    ["Strategic Thinking", ["corporate", "tournament", "online"]],
+    ["Decision-Making", ["kids", "corporate", "empowering"]],
+    ["Problem-Solving", ["kids", "online", "mental_fitness"]],
+    ["Emotional Intelligence", ["coaching_adults", "sports", "couples"]],
+    ["Cognitive Flexibility", ["mental_fitness", "coaching_adults"]],
+    ["Collaborative Thinking", ["corporate", "couples", "mental_fitness"]],
+    ["Mental Health", ["coaching_adults"], "cbt"]
+  ];
+  var ld = { on: null };
+  function progTitle(id) { if (id === "coaching_adults") return "Life Coaching & Behavioral Development"; if (id === "empowering") return "Empowering Women"; var p = getProgram(id); return p ? p.title : null; }
+  function cardFor(id) {
+    var c = $$("#programsGrid .program-card").filter(function (x) {
+      if (id === "coaching_adults") return x.classList.contains("tyb-coach-card");
+      var h = $("h3", x), t = progTitle(id); return h && t && h.textContent.trim() === t;
+    })[0];
+    return c || null;
+  }
+  function ldRender() {
+    var box = document.getElementById("tybLD"); if (!box) return;
+    $(".tyb-ld-goals", box).innerHTML = GOALS.map(function (g) { var on = ld.on === g[0]; return '<button type="button" aria-pressed="' + on + '" class="' + (on ? "on" : "") + (g[2] ? " tyb-ld-mh" : "") + '" data-ldgoal="' + esc(g[0]) + '">' + esc(g[0]) + "</button>"; }).join("");
+    var m = $(".tyb-ld-match", box), g = GOALS.filter(function (x) { return x[0] === ld.on; })[0];
+    if (!g) { m.innerHTML = ""; m.classList.remove("show"); return; }
+    m.classList.add("show");
+    if (g[2] === "cbt") {
+      m.innerHTML = '<div class="tyb-ld-res"><b>Mental Health</b><p>One-to-one online sessions with our cognitive behavioural practitioner.</p><button type="button" class="btn btn-primary btn-sm" data-ldcbt>Book a session →</button><small>Not an emergency service. If you are in crisis, please contact your local emergency services.</small></div>';
+      return;
+    }
+    var ids = g[1].filter(function (id) { return cardFor(id); }).slice(0, 3);
+    m.innerHTML = '<div class="tyb-ld-res"><b>Recommended for ' + esc(g[0]) + "</b>" + ids.map(function (id) { return '<button type="button" class="tyb-ld-link" data-ldprog="' + id + '">' + esc(progTitle(id)) + "<span>→</span></button>"; }).join("") + "</div>";
+  }
+  (function ldBuild() {
+    var anchor = $("#find-system .fq-umbrella") || document.getElementById("programsGrid"); if (!anchor || document.getElementById("tybLD")) return;
+    var rowEl = document.createElement("div"); rowEl.className = "tyb-ld-row"; anchor.parentNode.insertBefore(rowEl, anchor.nextSibling);
+    var p = document.createElement("aside"); p.className = "tyb-ld"; p.id = "tybLD"; p.setAttribute("aria-labelledby", "tybLdH");
+    p.innerHTML = '<span id="learning-development"></span><div class="tyb-ld-tabs"><a href="#programs">Find Your Programme</a><i>|</i><span class="on">Learning &amp; Development</span></div>' +
+      '<h3 id="tybLdH">What would you like to improve?</h3><div class="tyb-ld-goals" role="group" aria-label="Choose one skill"></div><div class="tyb-ld-match" aria-live="polite"></div>' +
+      '<div class="tyb-ld-cta"><h4>Not sure where to start?</h4><p>Discover your strengths and areas for development through our interactive cognitive skills assessment.</p><button type="button" class="btn btn-primary btn-sm" data-ldassess>Take the Assessment →</button>' +
+      '<svg viewBox="0 0 96 96" aria-hidden="true" focusable="false"><rect x="48" y="48" width="24" height="24" fill="#C9A227"/><rect x="72" y="48" width="24" height="24" fill="#DC5D0E"/><rect x="72" y="24" width="24" height="24" fill="#E8CE7E" opacity=".8"/><rect x="48" y="72" width="24" height="24" fill="#F6EADC" opacity=".25"/><rect x="72" y="72" width="24" height="24" fill="#123B2E"/></svg></div>';
+    rowEl.appendChild(p); ldRender();
+    p.addEventListener("click", function (e) {
+      var g = e.target.closest("[data-ldgoal]"), pr = e.target.closest("[data-ldprog]");
+      if (g) { var k = g.getAttribute("data-ldgoal"); ld.on = ld.on === k ? null : k; ldRender(); return; }
+      if (pr) { var c = cardFor(pr.getAttribute("data-ldprog")); if (c) { c.scrollIntoView({ behavior: "smooth", block: "center" }); c.classList.remove("tyb-ld-flash"); void c.offsetWidth; c.classList.add("tyb-ld-flash"); } return; }
+      if (e.target.closest("[data-ldcbt]")) { mhOnline = true; if (window.openCoaching) openCoaching(); else window.openBooking("coaching_adults"); return; }
+      if (e.target.closest("[data-ldassess]")) openAssessment();
+    });
+  })();
+  function openAssessment() {
+    if (ASSESSMENT_URL) { window.open(ASSESSMENT_URL, "_blank", "noopener"); return; }
+    sov.innerHTML = '<div class="tyb-sheet" role="dialog" aria-modal="true" aria-labelledby="tybAsH" style="width:min(520px,100%);"><div class="tyb-sheet-head"><div><div class="k">Learning &amp; Development</div><h3 id="tybAsH">Cognitive skills assessment</h3></div><button type="button" class="tyb-sheet-x" data-wx aria-label="Close">✕</button></div>' +
+      '<div class="tyb-sheet-body"><div class="tyb-sec"><p>Our interactive cognitive skills assessment is being prepared and will open here soon.</p><p>In the meantime, <b>Find Your Path</b> asks a few thoughtful questions (about 2 minutes) and suggests where to start, or you can get in touch and we’ll recommend a programme with you.</p></div></div>' +
+      '<div class="tyb-sheet-foot"><button type="button" class="btn btn-outline" data-wx data-ascontact>Get in Touch</button><button type="button" class="btn btn-primary" data-wx data-aspath>Find Your Path</button></div></div>';
+    sheetBack = document.activeElement; sov.classList.add("open"); lockOn(true);
+  }
+  sov.addEventListener("click", function (e) {
+    if (e.target.closest("[data-aspath]") && window.openFindYourPath) setTimeout(openFindYourPath, 60);
+    if (e.target.closest("[data-ascontact]")) { var c = document.getElementById("contact"); if (c) setTimeout(function () { c.scrollIntoView({ behavior: "smooth", block: "start" }); }, 60); }
+  }, true);
+  window.TYB_openAssessment = openAssessment;
+
+  /* =====================  6. Find Your Thinking Pattern (cburnett pieces)  ===================== */
+  var CB = {"K": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSIwIDAgNDUgNDUiPjxnIGlkPSJ3aGl0ZS1raW5nIiBjbGFzcz0id2hpdGUga2luZyIgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMi41IDExLjYzVjZNMjAgOGg1IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIiAvPjxwYXRoIGQ9Ik0yMi41IDI1czQuNS03LjUgMy0xMC41YzAgMC0xLTIuNS0zLTIuNXMtMyAyLjUtMyAyLjVjLTEuNSAzIDMgMTAuNSAzIDEwLjUiIGZpbGw9IiNmZmYiIHN0cm9rZS1saW5lY2FwPSJidXR0IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIiAvPjxwYXRoIGQ9Ik0xMS41IDM3YzUuNSAzLjUgMTUuNSAzLjUgMjEgMHYtN3M5LTQuNSA2LTEwLjVjLTQtNi41LTEzLjUtMy41LTE2IDRWMjd2LTMuNWMtMy41LTcuNS0xMy0xMC41LTE2LTQtMyA2IDUgMTAgNSAxMFYzN3oiIGZpbGw9IiNmZmYiIC8+PHBhdGggZD0iTTExLjUgMzBjNS41LTMgMTUuNS0zIDIxIDBtLTIxIDMuNWM1LjUtMyAxNS41LTMgMjEgMG0tMjEgMy41YzUuNS0zIDE1LjUtMyAyMSAwIiAvPjwvZz48L3N2Zz4=", "Q": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSIwIDAgNDUgNDUiPjxnIGlkPSJ3aGl0ZS1xdWVlbiIgY2xhc3M9IndoaXRlIHF1ZWVuIiBmaWxsPSIjZmZmIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIHN0cm9rZT0iIzAwMCIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTggMTJhMiAyIDAgMSAxLTQgMCAyIDIgMCAxIDEgNCAwek0yNC41IDcuNWEyIDIgMCAxIDEtNCAwIDIgMiAwIDEgMSA0IDB6TTQxIDEyYTIgMiAwIDEgMS00IDAgMiAyIDAgMSAxIDQgMHpNMTYgOC41YTIgMiAwIDEgMS00IDAgMiAyIDAgMSAxIDQgMHpNMzMgOWEyIDIgMCAxIDEtNCAwIDIgMiAwIDEgMSA0IDB6IiAvPjxwYXRoIGQ9Ik05IDI2YzguNS0xLjUgMjEtMS41IDI3IDBsMi0xMi03IDExVjExbC01LjUgMTMuNS0zLTE1LTMgMTUtNS41LTE0VjI1TDcgMTRsMiAxMnpNOSAyNmMwIDIgMS41IDIgMi41IDQgMSAxLjUgMSAxIC41IDMuNS0xLjUgMS0xLjUgMi41LTEuNSAyLjUtMS41IDEuNS41IDIuNS41IDIuNSA2LjUgMSAxNi41IDEgMjMgMCAwIDAgMS41LTEgMC0yLjUgMCAwIC41LTEuNS0xLTIuNS0uNS0yLjUtLjUtMiAuNS0zLjUgMS0yIDIuNS0yIDIuNS00LTguNS0xLjUtMTguNS0xLjUtMjcgMHoiIHN0cm9rZS1saW5lY2FwPSJidXR0IiAvPjxwYXRoIGQ9Ik0xMS41IDMwYzMuNS0xIDE4LjUtMSAyMiAwTTEyIDMzLjVjNi0xIDE1LTEgMjEgMCIgZmlsbD0ibm9uZSIgLz48L2c+PC9zdmc+", "R": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSIwIDAgNDUgNDUiPjxnIGlkPSJ3aGl0ZS1yb29rIiBjbGFzcz0id2hpdGUgcm9vayIgZmlsbD0iI2ZmZiIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik05IDM5aDI3di0zSDl2M3pNMTIgMzZ2LTRoMjF2NEgxMnpNMTEgMTRWOWg0djJoNVY5aDV2Mmg1VjloNHY1IiBzdHJva2UtbGluZWNhcD0iYnV0dCIgLz48cGF0aCBkPSJNMzQgMTRsLTMgM0gxNGwtMy0zIiAvPjxwYXRoIGQ9Ik0zMSAxN3YxMi41SDE0VjE3IiBzdHJva2UtbGluZWNhcD0iYnV0dCIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIgLz48cGF0aCBkPSJNMzEgMjkuNWwxLjUgMi41aC0yMGwxLjUtMi41IiAvPjxwYXRoIGQ9Ik0xMSAxNGgyMyIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIgLz48L2c+PC9zdmc+", "B": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSIwIDAgNDUgNDUiPjxnIGlkPSJ3aGl0ZS1iaXNob3AiIGNsYXNzPSJ3aGl0ZSBiaXNob3AiIGZpbGw9Im5vbmUiIGZpbGwtcnVsZT0iZXZlbm9kZCIgc3Ryb2tlPSIjMDAwIiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48ZyBmaWxsPSIjZmZmIiBzdHJva2UtbGluZWNhcD0iYnV0dCI+PHBhdGggZD0iTTkgMzZjMy4zOS0uOTcgMTAuMTEuNDMgMTMuNS0yIDMuMzkgMi40MyAxMC4xMSAxLjAzIDEzLjUgMiAwIDAgMS42NS41NCAzIDItLjY4Ljk3LTEuNjUuOTktMyAuNS0zLjM5LS45Ny0xMC4xMS40Ni0xMy41LTEtMy4zOSAxLjQ2LTEwLjExLjAzLTEzLjUgMS0xLjM1NC40OS0yLjMyMy40Ny0zLS41IDEuMzU0LTEuOTQgMy0yIDMtMnpNMTUgMzJjMi41IDIuNSAxMi41IDIuNSAxNSAwIC41LTEuNSAwLTIgMC0yIDAtMi41LTIuNS00LTIuNS00IDUuNS0xLjUgNi0xMS41LTUtMTUuNS0xMSA0LTEwLjUgMTQtNSAxNS41IDAgMC0yLjUgMS41LTIuNSA0IDAgMC0uNS41IDAgMnpNMjUgOGEyLjUgMi41IDAgMSAxLTUgMCAyLjUgMi41IDAgMSAxIDUgMHoiIC8+PC9nPjxwYXRoIGQ9Ik0xNy41IDI2aDEwTTE1IDMwaDE1bS03LjUtMTQuNXY1TTIwIDE4aDUiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiIC8+PC9nPjwvc3ZnPg==", "N": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSIwIDAgNDUgNDUiPjxnIGlkPSJ3aGl0ZS1rbmlnaHQiIGNsYXNzPSJ3aGl0ZSBrbmlnaHQiIGZpbGw9Im5vbmUiIGZpbGwtcnVsZT0iZXZlbm9kZCIgc3Ryb2tlPSIjMDAwIiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNIDIyLDEwIEMgMzIuNSwxMSAzOC41LDE4IDM4LDM5IEwgMTUsMzkgQyAxNSwzMCAyNSwzMi41IDIzLDE4IiBzdHlsZT0iZmlsbDojZmZmZmZmOyBzdHJva2U6IzAwMDAwMDsiIC8+PHBhdGggZD0iTSAyNCwxOCBDIDI0LjM4LDIwLjkxIDE4LjQ1LDI1LjM3IDE2LDI3IEMgMTMsMjkgMTMuMTgsMzEuMzQgMTEsMzEgQyA5Ljk1OCwzMC4wNiAxMi40MSwyNy45NiAxMSwyOCBDIDEwLDI4IDExLjE5LDI5LjIzIDEwLDMwIEMgOSwzMCA1Ljk5NywzMSA2LDI2IEMgNiwyNCAxMiwxNCAxMiwxNCBDIDEyLDE0IDEzLjg5LDEyLjEgMTQsMTAuNSBDIDEzLjI3LDkuNTA2IDEzLjUsOC41IDEzLjUsNy41IEMgMTQuNSw2LjUgMTYuNSwxMCAxNi41LDEwIEwgMTguNSwxMCBDIDE4LjUsMTAgMTkuMjgsOC4wMDggMjEsNyBDIDIyLDcgMjIsMTAgMjIsMTAiIHN0eWxlPSJmaWxsOiNmZmZmZmY7IHN0cm9rZTojMDAwMDAwOyIgLz48cGF0aCBkPSJNIDkuNSAyNS41IEEgMC41IDAuNSAwIDEgMSA4LjUsMjUuNSBBIDAuNSAwLjUgMCAxIDEgOS41IDI1LjUgeiIgc3R5bGU9ImZpbGw6IzAwMDAwMDsgc3Ryb2tlOiMwMDAwMDA7IiAvPjxwYXRoIGQ9Ik0gMTUgMTUuNSBBIDAuNSAxLjUgMCAxIDEgMTQsMTUuNSBBIDAuNSAxLjUgMCAxIDEgMTUgMTUuNSB6IiB0cmFuc2Zvcm09Im1hdHJpeCgwLjg2NiwwLjUsLTAuNSwwLjg2Niw5LjY5MywtNS4xNzMpIiBzdHlsZT0iZmlsbDojMDAwMDAwOyBzdHJva2U6IzAwMDAwMDsiIC8+PC9nPjwvc3ZnPg==", "P": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSIwIDAgNDUgNDUiPjxnIGlkPSJ3aGl0ZS1wYXduIiBjbGFzcz0id2hpdGUgcGF3biI+PHBhdGggZD0iTTIyLjUgOWMtMi4yMSAwLTQgMS43OS00IDQgMCAuODkuMjkgMS43MS43OCAyLjM4QzE3LjMzIDE2LjUgMTYgMTguNTkgMTYgMjFjMCAyLjAzLjk0IDMuODQgMi40MSA1LjAzLTMgMS4wNi03LjQxIDUuNTUtNy40MSAxMy40N2gyM2MwLTcuOTItNC40MS0xMi40MS03LjQxLTEzLjQ3IDEuNDctMS4xOSAyLjQxLTMgMi40MS01LjAzIDAtMi40MS0xLjMzLTQuNS0zLjI4LTUuNjIuNDktLjY3Ljc4LTEuNDkuNzgtMi4zOCAwLTIuMjEtMS43OS00LTQtNHoiIGZpbGw9IiNmZmYiIHN0cm9rZT0iIzAwMCIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgLz48L2c+PC9zdmc+", "k": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSIwIDAgNDUgNDUiPjxnIGlkPSJibGFjay1raW5nIiBjbGFzcz0iYmxhY2sga2luZyIgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMi41IDExLjYzVjYiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiIC8+PHBhdGggZD0iTTIyLjUgMjVzNC41LTcuNSAzLTEwLjVjMCAwLTEtMi41LTMtMi41cy0zIDIuNS0zIDIuNWMtMS41IDMgMyAxMC41IDMgMTAuNSIgZmlsbD0iIzAwMCIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiIC8+PHBhdGggZD0iTTExLjUgMzdjNS41IDMuNSAxNS41IDMuNSAyMSAwdi03czktNC41IDYtMTAuNWMtNC02LjUtMTMuNS0zLjUtMTYgNFYyN3YtMy41Yy0zLjUtNy41LTEzLTEwLjUtMTYtNC0zIDYgNSAxMCA1IDEwVjM3eiIgZmlsbD0iIzAwMCIgLz48cGF0aCBkPSJNMjAgOGg1IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIiAvPjxwYXRoIGQ9Ik0zMiAyOS41czguNS00IDYuMDMtOS42NUMzNC4xNSAxNCAyNSAxOCAyMi41IDI0LjVsLjAxIDIuMS0uMDEtMi4xQzIwIDE4IDkuOTA2IDE0IDYuOTk3IDE5Ljg1Yy0yLjQ5NyA1LjY1IDQuODUzIDkgNC44NTMgOU0xMS41IDMwYzUuNS0zIDE1LjUtMyAyMSAwbS0yMSAzLjVjNS41LTMgMTUuNS0zIDIxIDBtLTIxIDMuNWM1LjUtMyAxNS41LTMgMjEgMCIgc3Ryb2tlPSIjZmZmIiAvPjwvZz48L3N2Zz4=", "q": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSIwIDAgNDUgNDUiPjxnIGlkPSJibGFjay1xdWVlbiIgY2xhc3M9ImJsYWNrIHF1ZWVuIiBmaWxsPSIjMDAwIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIHN0cm9rZT0iIzAwMCIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PGcgZmlsbD0iIzAwMCIgc3Ryb2tlPSJub25lIj48Y2lyY2xlIGN4PSI2IiBjeT0iMTIiIHI9IjIuNzUiIC8+PGNpcmNsZSBjeD0iMTQiIGN5PSI5IiByPSIyLjc1IiAvPjxjaXJjbGUgY3g9IjIyLjUiIGN5PSI4IiByPSIyLjc1IiAvPjxjaXJjbGUgY3g9IjMxIiBjeT0iOSIgcj0iMi43NSIgLz48Y2lyY2xlIGN4PSIzOSIgY3k9IjEyIiByPSIyLjc1IiAvPjwvZz48cGF0aCBkPSJNOSAyNmM4LjUtMS41IDIxLTEuNSAyNyAwbDIuNS0xMi41TDMxIDI1bC0uMy0xNC4xLTUuMiAxMy42LTMtMTQuNS0zIDE0LjUtNS4yLTEzLjZMMTQgMjUgNi41IDEzLjUgOSAyNnpNOSAyNmMwIDIgMS41IDIgMi41IDQgMSAxLjUgMSAxIC41IDMuNS0xLjUgMS0xLjUgMi41LTEuNSAyLjUtMS41IDEuNS41IDIuNS41IDIuNSA2LjUgMSAxNi41IDEgMjMgMCAwIDAgMS41LTEgMC0yLjUgMCAwIC41LTEuNS0xLTIuNS0uNS0yLjUtLjUtMiAuNS0zLjUgMS0yIDIuNS0yIDIuNS00LTguNS0xLjUtMTguNS0xLjUtMjcgMHoiIHN0cm9rZS1saW5lY2FwPSJidXR0IiAvPjxwYXRoIGQ9Ik0xMSAzOC41YTM1IDM1IDEgMCAwIDIzIDAiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJidXR0IiAvPjxwYXRoIGQ9Ik0xMSAyOWEzNSAzNSAxIDAgMSAyMyAwTTEyLjUgMzEuNWgyME0xMS41IDM0LjVhMzUgMzUgMSAwIDAgMjIgME0xMC41IDM3LjVhMzUgMzUgMSAwIDAgMjQgMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiAvPjwvZz48L3N2Zz4=", "r": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSIwIDAgNDUgNDUiPjxnIGlkPSJibGFjay1yb29rIiBjbGFzcz0iYmxhY2sgcm9vayIgZmlsbD0iIzAwMCIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik05IDM5aDI3di0zSDl2M3pNMTIuNSAzMmwxLjUtMi41aDE3bDEuNSAyLjVoLTIwek0xMiAzNnYtNGgyMXY0SDEyeiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIC8+PHBhdGggZD0iTTE0IDI5LjV2LTEzaDE3djEzSDE0eiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiIC8+PHBhdGggZD0iTTE0IDE2LjVMMTEgMTRoMjNsLTMgMi41SDE0ek0xMSAxNFY5aDR2Mmg1VjloNXYyaDVWOWg0djVIMTF6IiBzdHJva2UtbGluZWNhcD0iYnV0dCIgLz48cGF0aCBkPSJNMTIgMzUuNWgyMU0xMyAzMS41aDE5TTE0IDI5LjVoMTdNMTQgMTYuNWgxN00xMSAxNGgyMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjEiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiIC8+PC9nPjwvc3ZnPg==", "b": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSIwIDAgNDUgNDUiPjxnIGlkPSJibGFjay1iaXNob3AiIGNsYXNzPSJibGFjayBiaXNob3AiIGZpbGw9Im5vbmUiIGZpbGwtcnVsZT0iZXZlbm9kZCIgc3Ryb2tlPSIjMDAwIiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNOSAzNmMzLjM5LS45NyAxMC4xMS40MyAxMy41LTIgMy4zOSAyLjQzIDEwLjExIDEuMDMgMTMuNSAyIDAgMCAxLjY1LjU0IDMgMi0uNjguOTctMS42NS45OS0zIC41LTMuMzktLjk3LTEwLjExLjQ2LTEzLjUtMS0zLjM5IDEuNDYtMTAuMTEuMDMtMTMuNSAxLTEuMzU0LjQ5LTIuMzIzLjQ3LTMtLjUgMS4zNTQtMS45NCAzLTIgMy0yem02LTRjMi41IDIuNSAxMi41IDIuNSAxNSAwIC41LTEuNSAwLTIgMC0yIDAtMi41LTIuNS00LTIuNS00IDUuNS0xLjUgNi0xMS41LTUtMTUuNS0xMSA0LTEwLjUgMTQtNSAxNS41IDAgMC0yLjUgMS41LTIuNSA0IDAgMC0uNS41IDAgMnpNMjUgOGEyLjUgMi41IDAgMSAxLTUgMCAyLjUgMi41IDAgMSAxIDUgMHoiIGZpbGw9IiMwMDAiIHN0cm9rZS1saW5lY2FwPSJidXR0IiAvPjxwYXRoIGQ9Ik0xNy41IDI2aDEwTTE1IDMwaDE1bS03LjUtMTQuNXY1TTIwIDE4aDUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIgLz48L2c+PC9zdmc+", "n": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSIwIDAgNDUgNDUiPjxnIGlkPSJibGFjay1rbmlnaHQiIGNsYXNzPSJibGFjayBrbmlnaHQiIGZpbGw9Im5vbmUiIGZpbGwtcnVsZT0iZXZlbm9kZCIgc3Ryb2tlPSIjMDAwIiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNIDIyLDEwIEMgMzIuNSwxMSAzOC41LDE4IDM4LDM5IEwgMTUsMzkgQyAxNSwzMCAyNSwzMi41IDIzLDE4IiBzdHlsZT0iZmlsbDojMDAwMDAwOyBzdHJva2U6IzAwMDAwMDsiIC8+PHBhdGggZD0iTSAyNCwxOCBDIDI0LjM4LDIwLjkxIDE4LjQ1LDI1LjM3IDE2LDI3IEMgMTMsMjkgMTMuMTgsMzEuMzQgMTEsMzEgQyA5Ljk1OCwzMC4wNiAxMi40MSwyNy45NiAxMSwyOCBDIDEwLDI4IDExLjE5LDI5LjIzIDEwLDMwIEMgOSwzMCA1Ljk5NywzMSA2LDI2IEMgNiwyNCAxMiwxNCAxMiwxNCBDIDEyLDE0IDEzLjg5LDEyLjEgMTQsMTAuNSBDIDEzLjI3LDkuNTA2IDEzLjUsOC41IDEzLjUsNy41IEMgMTQuNSw2LjUgMTYuNSwxMCAxNi41LDEwIEwgMTguNSwxMCBDIDE4LjUsMTAgMTkuMjgsOC4wMDggMjEsNyBDIDIyLDcgMjIsMTAgMjIsMTAiIHN0eWxlPSJmaWxsOiMwMDAwMDA7IHN0cm9rZTojMDAwMDAwOyIgLz48cGF0aCBkPSJNIDkuNSAyNS41IEEgMC41IDAuNSAwIDEgMSA4LjUsMjUuNSBBIDAuNSAwLjUgMCAxIDEgOS41IDI1LjUgeiIgc3R5bGU9ImZpbGw6I2VjZWNlYzsgc3Ryb2tlOiNlY2VjZWM7IiAvPjxwYXRoIGQ9Ik0gMTUgMTUuNSBBIDAuNSAxLjUgMCAxIDEgMTQsMTUuNSBBIDAuNSAxLjUgMCAxIDEgMTUgMTUuNSB6IiB0cmFuc2Zvcm09Im1hdHJpeCgwLjg2NiwwLjUsLTAuNSwwLjg2Niw5LjY5MywtNS4xNzMpIiBzdHlsZT0iZmlsbDojZWNlY2VjOyBzdHJva2U6I2VjZWNlYzsiIC8+PHBhdGggZD0iTSAyNC41NSwxMC40IEwgMjQuMSwxMS44NSBMIDI0LjYsMTIgQyAyNy43NSwxMyAzMC4yNSwxNC40OSAzMi41LDE4Ljc1IEMgMzQuNzUsMjMuMDEgMzUuNzUsMjkuMDYgMzUuMjUsMzkgTCAzNS4yLDM5LjUgTCAzNy40NSwzOS41IEwgMzcuNSwzOSBDIDM4LDI4Ljk0IDM2LjYyLDIyLjE1IDM0LjI1LDE3LjY2IEMgMzEuODgsMTMuMTcgMjguNDYsMTEuMDIgMjUuMDYsMTAuNSBMIDI0LjU1LDEwLjQgeiAiIHN0eWxlPSJmaWxsOiNlY2VjZWM7IHN0cm9rZTpub25lOyIgLz48L2c+PC9zdmc+", "p": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSIwIDAgNDUgNDUiPjxnIGlkPSJibGFjay1wYXduIiBjbGFzcz0iYmxhY2sgcGF3biI+PHBhdGggZD0iTTIyLjUgOWMtMi4yMSAwLTQgMS43OS00IDQgMCAuODkuMjkgMS43MS43OCAyLjM4QzE3LjMzIDE2LjUgMTYgMTguNTkgMTYgMjFjMCAyLjAzLjk0IDMuODQgMi40MSA1LjAzLTMgMS4wNi03LjQxIDUuNTUtNy40MSAxMy40N2gyM2MwLTcuOTItNC40MS0xMi40MS03LjQxLTEzLjQ3IDEuNDctMS4xOSAyLjQxLTMgMi40MS01LjAzIDAtMi40MS0xLjMzLTQuNS0zLjI4LTUuNjIuNDktLjY3Ljc4LTEuNDkuNzgtMi4zOCAwLTIuMjEtMS43OS00LTQtNHoiIGZpbGw9IiMwMDAiIHN0cm9rZT0iIzAwMCIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgLz48L2c+PC9zdmc+"};   // cburnett chess pieces by Colin M.L. Burnett, CC BY-SA 3.0
+  var CB_KEY = { pawn: "p", knight: "n", bishop: "b", rook: "r", queen: "q", king: "K" };   // dark pieces; light king on the dark king badge
+  function cbImg(k) { return '<img class="tyb-cb" src="' + CB[CB_KEY[k]] + '" alt="" draggable="false">'; }
+  var PT = typeof PERSONALITY_TYPES !== "undefined" ? PERSONALITY_TYPES : null;
+  var COMBOS = [
+    ["queen_knight", "queen", "knight", "The Agile Innovator", "Range plus surprise: you can reach any square, including the one nobody expected."],
+    ["queen_pawn", "queen", "pawn", "The Adaptive Builder", "Big reach, steady steps: every move counts, and you make it count."],
+    ["bishop_rook", "bishop", "rook", "The Strategic Architect", "Long diagonals and straight files: you see the route and build the road to it."],
+    ["knight_bishop", "knight", "bishop", "The Visionary Problem Solver", "Leaps and long lines: you find the unusual idea and know where it leads."]
+  ];
+  if (PT) {
+    Object.keys(CB_KEY).forEach(function (k) { if (PT[k]) PT[k].glyph = cbImg(k); });
+    function strip(g) { return g.replace(/^You naturally gravitate toward\s*/, "").replace(/\.$/, ""); }
+    COMBOS.forEach(function (c) {
+      var A = PT[c[1]], B = PT[c[2]]; if (!A || !B || PT[c[0]]) return;
+      var edges = []; A.growthEdges.concat(B.growthEdges).forEach(function (g) { if (edges.length < 3 && !edges.some(function (x) { return x.canonical === g.canonical; })) edges.push(g); });
+      PT[c[0]] = {
+        glyph: '<span class="tyb-cb-pair">' + cbImg(c[1]) + cbImg(c[2]) + "</span>", name: A.name + " + " + B.name, title: c[3],
+        tags: [A.tags[0], A.tags[1], B.tags[0]].filter(function (t, i, a) { return a.indexOf(t) === i; }),
+        howYouThink: "Your pattern blends " + A.title.replace(/^The /, "the ") + " and " + B.title.replace(/^The /, "the ") + ". " + A.howYouThink + " " + B.howYouThink,
+        inRealTime: [A.inRealTime[0], B.inRealTime[0]],
+        strengths: A.strengths.slice(0, 2).concat(B.strengths.slice(0, 2)),
+        underPressure: A.underPressure + " " + B.underPressure,
+        watchOutFor: A.watchOutFor + " " + B.watchOutFor,
+        funTruth: c[4],
+        gravitate: "You naturally gravitate toward " + strip(A.gravitate) + ", while also drawing on " + strip(B.gravitate) + ".",
+        growthEdges: edges,
+        growthExplanation: A.growthExplanation
+      };
+    });
+    var prevSel = window.renderPersonalitySelectScreen;
+    if (prevSel) window.renderPersonalitySelectScreen = function () {
+      var o = prevSel.apply(this, arguments), el = document.getElementById("personalityModalInner"); if (!el) return o;
+      var h = $(".personality-h2", el); if (h) h.textContent = "What Is Your Thinking Pattern?";
+      var sub = $(".personality-sub", el); if (sub) sub.textContent = "Which chess piece, or combination of pieces, feels most like you?";
+      var grid = $(".personality-pieces-grid", el);
+      if (grid) grid.insertAdjacentHTML("afterend", '<div class="tyb-pt-label">Or a combination</div><div class="personality-pieces-grid tyb-pt-combos">' +
+        COMBOS.filter(function (c) { return PT[c[0]]; }).map(function (c) { var q = PT[c[0]]; return '<button type="button" class="personality-piece-card personality-badge-' + c[0] + '" onclick="selectPersonalityPiece(\'' + c[0] + '\')"><span class="personality-badge"><span class="personality-badge-ring"></span><span class="personality-badge-glyph">' + q.glyph + '</span></span><span class="personality-piece-name">' + q.name + "</span></button>"; }).join("") +
+        '</div><p class="tyb-cb-credit">Chess pieces: cburnett set by Colin M.L. Burnett, CC BY-SA 3.0</p>');
+      return o;
+    };
+  }
+  (function thinkingPanel() {
+    var sec = $("#find-system"), ldRow = $("#find-system .tyb-ld-row"); if (!sec) return;
+    var old = $(".fq-pillars-grid", sec); if (old) old.remove();          // the Find Your Thinking Pattern / Find Your Board cards
+    var box = document.createElement("div"); box.className = "tyb-ld-row";
+    box.innerHTML = '<div class="tyb-ld tyb-tp" id="tybThinking"><div class="tyb-ld-tabs"><span class="on">Find Your Thinking Pattern</span><i>|</i><span>2 minutes</span></div>' +
+      '<h3>Which piece thinks like you?</h3><p class="tyb-tp-sub">Discover the patterns behind how you think, decide and approach the board.</p>' +
+      '<div class="tyb-tp-pieces">' + ["pawn", "knight", "bishop", "rook", "queen", "king"].map(function (k) { return '<button type="button" class="personality-badge personality-badge-' + k + '" data-tppiece="' + k + '" aria-label="' + k + '"><span class="personality-badge-ring"></span><span class="personality-badge-glyph">' + cbImg(k) + "</span></button>"; }).join("") + "</div>" +
+      '<button type="button" class="btn btn-primary btn-sm" data-tpopen>Find Your Thinking Pattern →</button></div>';
+    if (ldRow) ldRow.parentNode.insertBefore(box, ldRow.nextSibling); else { var um = $(".fq-umbrella", sec); if (um) um.parentNode.insertBefore(box, um.nextSibling); }
+    box.addEventListener("click", function (e) {
+      var pc = e.target.closest("[data-tppiece]");
+      if (pc && window.openPersonalityQuiz) { openPersonalityQuiz(); window.selectPersonalityPiece(pc.getAttribute("data-tppiece")); return; }
+      if (e.target.closest("[data-tpopen]") && window.openPersonalityQuiz) openPersonalityQuiz();
+    });
+  })();
+
+  /* =====================  7. Tournaments: share / copy link, photo aligned with the card  ===================== */
+  function linkTourn() { return base() + "#tournaments"; }
+  document.addEventListener("click", function (e) {
+    var t = e.target; if (!t.closest) return;
+    var m = $(".tyb-wb-tcard .tyb-wb-share");
+    if (t.closest("[data-tcopy]")) { e.preventDefault(); copyText(linkTourn(), function () { toast("Tournament link copied!"); if (m) m.classList.remove("open"); }, function () { if (m) { m.classList.add("open"); var b = $("input", m); b.value = linkTourn(); b.style.display = "block"; b.select(); } }); return; }
+    if (t.closest("[data-tshare]")) {
+      if (!m) return; var on = !m.classList.contains("open"); m.classList.toggle("open", on);
+      var txt = "Winter Break Online Chess Tournaments — Train Your Brain for Agility", url = linkTourn();
+      $("[data-tsvc=wa]", m).href = "https://wa.me/?text=" + encodeURIComponent(txt + " " + url);
+      $("[data-tsvc=fb]", m).href = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(url);
+      $("[data-tsvc=mail]", m).href = "mailto:?subject=" + encodeURIComponent(txt) + "&body=" + encodeURIComponent("Fridays: Kids · Saturdays & Sundays: Adults — online on Lichess:\n" + url);
+      return;
+    }
+    if (t.closest("[data-tnative]")) { navigator.share({ title: "Winter Break Online Chess Tournaments", url: linkTourn() }).catch(function () {}); return; }
+    if (m && m.classList.contains("open") && (t.closest("[data-tsvc]") || !t.closest(".tyb-wb-share"))) m.classList.remove("open");
+  });
+  function tShareHtml() {
+    return '<span class="tyb-wb-tacts"><button type="button" class="tyb-wb-ticon" data-tcopy aria-label="Copy tournament link" title="Copy link">' + ICON_LINK + '</button><button type="button" class="tyb-wb-ticon" data-tshare aria-label="Share tournaments" title="Share">' + ICON_SHARE + "</button></span><!--menu-->" +
+      '<div class="tyb-wb-share" role="menu"><a role="menuitem" target="_blank" rel="noopener" data-tsvc="wa"><span class="tyb-wb-dot" style="background:#1f6b3a"></span>WhatsApp</a><a role="menuitem" target="_blank" rel="noopener" data-tsvc="fb"><span class="tyb-wb-dot" style="background:#123B2E"></span>Facebook</a><a role="menuitem" data-tsvc="mail"><span class="tyb-wb-dot" style="background:#C9A227"></span>Email</a><button type="button" role="menuitem" data-tcopy><span class="tyb-wb-dot" style="background:#DC5D0E"></span>Copy link</button>' +
+      (navigator.share ? '<button type="button" role="menuitem" data-tnative><span class="tyb-wb-dot" style="background:#0B2B22"></span>More options…</button>' : "") + '<input type="text" readonly aria-label="Tournament link"></div>';
+  }
+  function alignArt() {
+    var lay = $("#tournaments .tourn-layout"), art = $("#tournaments .tourn-art"), card = $("#tournamentsList .tourn-card"); if (!lay || !art) return;
+    art.style.marginTop = "";
+    if (!card || getComputedStyle(lay).gridTemplateColumns.split(" ").length < 2) return;
+    var d = card.getBoundingClientRect().top - art.getBoundingClientRect().top; if (d > 0) art.style.marginTop = Math.round(d) + "px";
+  }
+  var prevRT = window.renderTournaments;
+  if (prevRT) {
+    window.renderTournaments = function () {
+      var o = prevRT.apply(this, arguments);
+      var h = $("#tournamentsList .tyb-wb-tcard h4"); if (h && !$(".tyb-wb-tacts", h)) { var parts = tShareHtml().split("<!--menu-->"); h.insertAdjacentHTML("beforeend", parts[0]); h.parentNode.insertAdjacentHTML("beforeend", parts[1]); }
+      alignArt(); return o;
+    };
+    try { renderTournaments(); } catch (e) {}
+    window.addEventListener("resize", alignArt); window.addEventListener("load", alignArt);
+  }
+
+  /* =====================  Direct links: run on load, refresh and hash change  ===================== */
+  function runRoute() {
+    var r = route(); if (!r) return;
+    if (r === "details") {
+      if (sov.classList.contains("open") && $(".tyb-wb-sheet", sov)) return;
+      if (overlay.classList.contains("open")) closeModal();
+      var s = $("#programs"); if (s) s.scrollIntoView({ block: "start" });
+      openSheet(true);
+    } else if (r === "book") {
+      if (overlay.classList.contains("open") && W.active && state.programId === "online") return;
+      closeSheet(true); var s2el = $("#programs"); if (s2el) s2el.scrollIntoView({ block: "start" });
+      window.openBooking("online");
+    } else if (r === "assessment") {
+      var a = document.getElementById("tybLD"); if (a) a.scrollIntoView({ block: "center" });
+      if (ASSESSMENT_URL) return;          // a new tab cannot open without a click; the button is right there
+      openAssessment();
+    }
+  }
+  window.addEventListener("hashchange", runRoute);
+  if (document.readyState === "complete") setTimeout(runRoute, 0); else window.addEventListener("load", function () { setTimeout(runRoute, 0); });
+  window.TYB_WINTER = { WINTER: WINTER, PACKAGES: PACKAGES, TOURN: TOURN, links: { details: linkDetails, book: linkBook }, slotsFor: slotsFor, state: function () { return W; }, tstate: function () { return T; } };
 })();
 </script>
 </body>
